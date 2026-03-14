@@ -1,0 +1,53 @@
+﻿@using FoodForum_Web.Utils
+<link rel="stylesheet" href="~/css/discussion-detail.css" asp-append-version="true" />
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Home/Index">Trang chủ</a></li>
+        <li class="breadcrumb-item active">Nội quy diễn đàn</li>
+    </ol>
+</nav>
+<!-- Thread Title -->
+<h1 class="page-title">TOPIC cảnh báo và lọc danh sách thành viên bị vi phạm</h1>
+<!-- Thread Info -->
+<div class="thread-info">
+    <i class="bi bi-person"></i>
+    vietnamlike
+    <span class="mx-2">•</span>
+    <i class="bi bi-clock"></i>
+    <span>@DateTimeUtils.GetDateVNString(DateTime.Now)</span>
+</div>
+
+<!-- Post Container -->
+<div class="post-container">
+    <!-- Post Header -->
+    <div class="post-header">
+        <div class="post-date">@DateTimeUtils.GetDateTimeVNString(DateTime.Now)</div>
+        <div class="post-actions">
+            <a href="#" class="share-btn">
+                <i class="bi bi-share"></i>
+            </a>
+            <span class="post-number">#1</span>
+        </div>
+    </div>
+
+    <!-- Post Content -->
+    <div class="post-content">
+        <!-- User Info -->
+        <div class="user-info">
+            <img src="~/img/jm_denis.jpg" alt="Admin" class="user-avatar">
+            <div class="user-details">
+                <div class="username">
+                    <a href="#">vietnamlike</a>
+                </div>
+                <div class="user-title">Ban Quản Trị</div>
+                @* <div class="user-badge">Staff member</div> *@
+            </div>
+        </div>
+
+        <!-- Post Body -->
+        <div class="post-body">
+            <p>TOPIC cảnh báo và lọc danh sách thành viên bị vi phạm</p>
+        </div>
+    </div>
+</div>

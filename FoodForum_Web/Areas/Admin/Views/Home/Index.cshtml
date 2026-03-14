@@ -1,0 +1,557 @@
+﻿@using FoodForum_Web.Areas.Admin.Models.Home
+@using System.Text.Json
+@model DashboardModel
+<div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+    <div>
+        <h3 class="fw-bold mb-3">Thống kê người dùng</h3>
+        @* <h6 class="op-7 mb-2">Free Bootstrap 5 Admin Dashboard</h6> *@
+    </div>
+    <div class="ms-md-auto py-2 py-md-0">
+        @* <a href="#" class="btn btn-label-info btn-round me-2">Manage</a> *@
+        @* <a href="#" class="btn btn-primary btn-round">Add Customer</a> *@
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-8">
+        <div class="grid-items gap-3">
+            <a href="/Admin/Users/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-info bubble-shadow-small">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Tổng số người dùng</p>
+                                <h4 class="card-title">@Model.TotalUsers</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="/Admin/Users/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-info bubble-shadow-small">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Số người dùng mới trong tháng</p>
+                                <h4 class="card-title">@Model.NewUsersThisMonth.Count</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="/Admin/Users/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-success bubble-shadow-small">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Số người dùng đang hoạt động</p>
+                                <h4 class="card-title">@Model.TotalActiveUsers</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="/Admin/Users/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-danger bubble-shadow-small">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Số người dùng đang khóa</p>
+                                <h4 class="card-title">@Model.TotalInactiveUsers</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card card-round">
+            <div class="card-body">
+                <div class="card-head-row card-tools-still-right">
+                    <div class="card-title">Người dùng mới trong tháng</div>
+                    @* <div class="card-tools"> *@
+                    @*     <div class="dropdown"> *@
+                    @*         <button class="btn btn-icon btn-clean me-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> *@
+                    @*             <i class="fas fa-ellipsis-h"></i> *@
+                    @*         </button> *@
+                    @*         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton"> *@
+                    @*             <a class="dropdown-item" href="#">Action</a> *@
+                    @*             <a class="dropdown-item" href="#">Another action</a> *@
+                    @*             <a class="dropdown-item" href="#">Something else here</a> *@
+                    @*         </div> *@
+                    @*     </div> *@
+                    @* </div> *@
+                </div>
+                <div class="card-list py-4">
+                    @if (Model.NewUsersThisMonth != null && Model.NewUsersThisMonth.Count > 0)
+                    {
+                        foreach (var user in Model.NewUsersThisMonth)
+                        {
+                            <div class="item-list">
+                                <div class="avatar">
+                                    @if (user.AvatarUrl != null)
+                                    {
+                                        <img src="~/img/@user.AvatarUrl" alt="..." class="avatar-img rounded-circle">
+                                    }
+                                    else
+                                    {
+                                        <img src="~/img/jm_denis.jpg" alt="..." class="avatar-img rounded-circle">
+                                    }
+                                </div>
+                                <div class="info-user ms-3">
+                                    <div class="username">@user.Fullname</div>
+                                    <div class="status">@user.Email</div>
+                                </div>
+                                @* <button class="btn btn-icon btn-link op-8 me-1"> *@
+                                @*     <i class="far fa-envelope"></i> *@
+                                @* </button> *@
+                                @* <button class="btn btn-icon btn-link btn-danger op-8"> *@
+                                @*     <i class="fas fa-ban"></i> *@
+                                @* </button> *@
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-8">
+        <div class="card card-round">
+            <div class="card-header">
+                <div class="card-head-row">
+                    <div class="card-title">Thống kê bài viết</div>
+                    @* <div class="card-tools"> *@
+                    @*     <a href="#" class="btn btn-label-success btn-round btn-sm me-2"> *@
+                    @*         <span class="btn-label"> *@
+                    @*             <i class="fa fa-pencil"></i> *@
+                    @*         </span> *@
+                    @*         Export *@
+                    @*     </a> *@
+                    @*     <a href="#" class="btn btn-label-info btn-round btn-sm"> *@
+                    @*         <span class="btn-label"> *@
+                    @*             <i class="fa fa-print"></i> *@
+                    @*         </span> *@
+                    @*         Print *@
+                    @*     </a> *@
+                    @* </div> *@
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="min-height: 375px">
+                    <div class="chartjs-size-monitor" style="position: absolute; inset: 0px; overflow: hidden; pointer-events: none; visibility: hidden; z-index: -1;"><div class="chartjs-size-monitor-expand" style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;"><div style="position:absolute;width:1000000px;height:1000000px;left:0;top:0"></div></div><div class="chartjs-size-monitor-shrink" style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;"><div style="position:absolute;width:200%;height:200%;left:0; top:0"></div></div></div>
+                    <canvas id="discussionStatisticsChart" width="592" height="375" style="display: block; width: 592px; height: 375px;" class="chartjs-render-monitor"></canvas>
+                </div>
+                <div id="discussionChartLegend" class=""><ul class="0-legend html-legend"><li><span style="background-color:#f3545d"></span>Subscribers</li><li><span style="background-color:#fdaf4b"></span>New Visitors</li><li><span style="background-color:#177dff"></span>Active Users</li></ul></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="col-sm-12">
+            <a href="/Admin/Discussions/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-primary bubble-shadow-small">
+                                <i class="fas fa-bars"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Tổng số bài viết</p>
+                                <h4 class="card-title">@Model.TotalDiscussions</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-12">
+            <a href="/Admin/Discussions/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-primary bubble-shadow-small">
+                                <i class="fas fa-bars"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Số bài viết chưa duyệt</p>
+                                <h4 class="card-title">@Model.TotalDiscussionsNotApproved</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-12">
+            <a href="/Admin/Discussions/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-primary bubble-shadow-small">
+                                <i class="far fa-comments"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Số bình luận chưa duyệt</p>
+                                <h4 class="card-title">@Model.TotalCommentsNotApproved</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="col-sm-12">
+            <a href="/Admin/Recipes/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-primary bubble-shadow-small">
+                                <i class="fas fa-concierge-bell"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Tổng số công thức</p>
+                                <h4 class="card-title">@Model.TotalRecipes</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-12">
+            <a href="/Admin/Recipes/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-primary bubble-shadow-small">
+                                <i class="fas fa-concierge-bell"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Số công thức chưa duyệt</p>
+                                <h4 class="card-title">@Model.TotalRecipesNotApproved</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-12">
+            <a href="/Admin/Recipes/Index" class="card card-stats card-round statis-link">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-icon">
+                            <div class="icon-big text-center icon-primary bubble-shadow-small">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="col col-stats ms-3 ms-sm-0">
+                            <div class="numbers">
+                                <p class="card-category">Số đánh giá chưa duyệt</p>
+                                <h4 class="card-title">@Model.TotalEvaluatesNotApproved</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card card-round">
+            <div class="card-header">
+                <div class="card-head-row">
+                    <div class="card-title">Thống kê Công thức</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="min-height: 375px">
+                    <div class="chartjs-size-monitor" style="position: absolute; inset: 0px; overflow: hidden; pointer-events: none; visibility: hidden; z-index: -1;"><div class="chartjs-size-monitor-expand" style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;"><div style="position:absolute;width:1000000px;height:1000000px;left:0;top:0"></div></div><div class="chartjs-size-monitor-shrink" style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;"><div style="position:absolute;width:200%;height:200%;left:0; top:0"></div></div></div>
+                    <canvas id="recipeStatisticsChart" width="592" height="375" style="display: block; width: 592px; height: 375px;" class="chartjs-render-monitor"></canvas>
+                </div>
+                <div id="recipeChartLegend" class=""><ul class="0-legend html-legend"><li><span style="background-color:#f3545d"></span>Subscribers</li><li><span style="background-color:#fdaf4b"></span>New Visitors</li><li><span style="background-color:#177dff"></span>Active Users</li></ul></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const discussionList = @Html.Raw(JsonSerializer.Serialize(Model.TotalDiscussionThisYear));
+        const discussionApprovedList = @Html.Raw(JsonSerializer.Serialize(Model.TotalDiscussionApprovedThisYear));
+        const discussionRejectedList = @Html.Raw(JsonSerializer.Serialize(Model.TotalDiscussionDenyThisYear));
+        const discussionPendingList = @Html.Raw(JsonSerializer.Serialize(Model.TotalDiscussionPendingThisYear));
+        const recipeList = @Html.Raw(JsonSerializer.Serialize(Model.TotalRecipeThisYear));
+        const recipeApprovedList = @Html.Raw(JsonSerializer.Serialize(Model.TotalRecipeApprovedThisYear));
+        const recipeRejectedList = @Html.Raw(JsonSerializer.Serialize(Model.TotalRecipeDenyThisYear));
+        const recipePendingList = @Html.Raw(JsonSerializer.Serialize(Model.TotalRecipePendingThisYear));
+
+        function chartsLoad() {
+            var ctx = document.getElementById('discussionStatisticsChart').getContext('2d');
+
+            var statisticsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"],
+                    datasets: [{
+                        label: "Tổng bài viết",
+                        borderColor: '#177dff',
+                        pointBackgroundColor: 'rgba(23, 125, 255, 0.6)',
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(23, 125, 255, 0.4)',
+                        legendColor: '#177dff',
+                        fill: true,
+                        borderWidth: 2,
+                                data: Array.from(discussionList)
+                    }, {
+                        label: "Bài viết đã duyệt",
+                        borderColor: '#008a45',
+                        pointBackgroundColor: 'rgba(0,138,69, 0.6)',
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(0,138,69, 0.4)',
+                        legendColor: '#008a45',
+                        fill: true,
+                        borderWidth: 2,
+                                data: Array.from(discussionApprovedList)
+                    }, {
+                        label: "Bài viết đã từ chối",
+                        borderColor: '#f3545d',
+                        pointBackgroundColor: 'rgba(243, 84, 93, 0.6)',
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(243, 84, 93, 0.4)',
+                        legendColor: '#f3545d',
+                        fill: true,
+                        borderWidth: 2,
+                                data: Array.from(discussionRejectedList)
+                    }, {
+                        label: "Bài viết chưa duyệt",
+                        borderColor: 'gray',
+                        pointBackgroundColor: 'rgba(100, 102, 103, 0.6)',
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(100, 102, 103, 0.4)',
+                        legendColor: 'gray',
+                        fill: true,
+                        borderWidth: 2,
+                                data: Array.from(discussionPendingList)
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    legend: {
+                        display: false
+                    },
+                    tooltips: {
+                        bodySpacing: 4,
+                        mode: "nearest",
+                        intersect: 0,
+                        position: "nearest",
+                        xPadding: 10,
+                        yPadding: 10,
+                        caretPadding: 10
+                    },
+                    layout: {
+                        padding: { left: 5, right: 5, top: 15, bottom: 15 }
+                    },
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                fontStyle: "500",
+                                beginAtZero: false,
+                                maxTicksLimit: 5,
+                                padding: 10
+                            },
+                            gridLines: {
+                                drawTicks: false,
+                                display: false
+                            }
+                        }],
+                        xAxes: [{
+                            gridLines: {
+                                zeroLineColor: "transparent"
+                            },
+                            ticks: {
+                                padding: 10,
+                                fontStyle: "500"
+                            }
+                        }]
+                    },
+                    legendCallback: function (chart) {
+                        var text = [];
+                        text.push('<ul class="' + chart.id + '-legend html-legend">');
+                        for (var i = 0; i < chart.data.datasets.length; i++) {
+                            text.push('<li><span style="background-color:' + chart.data.datasets[i].legendColor + '"></span>');
+                            if (chart.data.datasets[i].label) {
+                                text.push(chart.data.datasets[i].label);
+                            }
+                            text.push('</li>');
+                        }
+                        text.push('</ul>');
+                        return text.join('');
+                    }
+                }
+            });
+            var myLegendContainer = document.getElementById("discussionChartLegend");
+
+            // generate HTML legend
+            myLegendContainer.innerHTML = statisticsChart.generateLegend();
+
+            // bind onClick event to all LI-tags of the legend
+            var legendItems = myLegendContainer.getElementsByTagName('li');
+            for (var i = 0; i < legendItems.length; i += 1) {
+                legendItems[i].addEventListener("click", legendClickCallback, false);
+            }
+
+            var recipeCtx = document.getElementById('recipeStatisticsChart').getContext('2d');
+
+            var recipeStatisticsChart = new Chart(recipeCtx, {
+                type: 'line',
+                data: {
+                    labels: ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"],
+                    datasets: [{
+                        label: "Tổng công thức",
+                        borderColor: '#177dff',
+                        pointBackgroundColor: 'rgba(23, 125, 255, 0.6)',
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(23, 125, 255, 0.4)',
+                        legendColor: '#177dff',
+                        fill: true,
+                        borderWidth: 2,
+                                data: Array.from(recipeList)
+                    }, {
+                        label: "Công thức đã duyệt",
+                        borderColor: '#008a45',
+                        pointBackgroundColor: 'rgba(0,138,69, 0.6)',
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(0,138,69, 0.4)',
+                        legendColor: '#008a45',
+                        fill: true,
+                        borderWidth: 2,
+                                data: Array.from(recipeApprovedList)
+                    }, {
+                        label: "Công thức đã từ chối",
+                        borderColor: '#f3545d',
+                        pointBackgroundColor: 'rgba(243, 84, 93, 0.6)',
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(243, 84, 93, 0.4)',
+                        legendColor: '#f3545d',
+                        fill: true,
+                        borderWidth: 2,
+                                data: Array.from(recipeRejectedList)
+                    }, {
+                        label: "Công thức chưa duyệt",
+                        borderColor: 'gray',
+                        pointBackgroundColor: 'rgba(100, 102, 103, 0.6)',
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(100, 102, 103, 0.4)',
+                        legendColor: 'gray',
+                        fill: true,
+                        borderWidth: 2,
+                                data: Array.from(recipePendingList)
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    legend: {
+                        display: false
+                    },
+                    tooltips: {
+                        bodySpacing: 4,
+                        mode: "nearest",
+                        intersect: 0,
+                        position: "nearest",
+                        xPadding: 10,
+                        yPadding: 10,
+                        caretPadding: 10
+                    },
+                    layout: {
+                        padding: { left: 5, right: 5, top: 15, bottom: 15 }
+                    },
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                fontStyle: "500",
+                                beginAtZero: false,
+                                maxTicksLimit: 5,
+                                padding: 10
+                            },
+                            gridLines: {
+                                drawTicks: false,
+                                display: false
+                            }
+                        }],
+                        xAxes: [{
+                            gridLines: {
+                                zeroLineColor: "transparent"
+                            },
+                            ticks: {
+                                padding: 10,
+                                fontStyle: "500"
+                            }
+                        }]
+                    },
+                    legendCallback: function (chart) {
+                        var text = [];
+                        text.push('<ul class="' + chart.id + '-legend html-legend">');
+                        for (var i = 0; i < chart.data.datasets.length; i++) {
+                            text.push('<li><span style="background-color:' + chart.data.datasets[i].legendColor + '"></span>');
+                            if (chart.data.datasets[i].label) {
+                                text.push(chart.data.datasets[i].label);
+                            }
+                            text.push('</li>');
+                        }
+                        text.push('</ul>');
+                        return text.join('');
+                    }
+                }
+            });
+            var recipeLegendContainer = document.getElementById("recipeChartLegend");
+
+            // generate HTML legend
+            recipeLegendContainer.innerHTML = recipeStatisticsChart.generateLegend();
+
+            // bind onClick event to all LI-tags of the legend
+            var legendItems = recipeLegendContainer.getElementsByTagName('li');
+            for (var i = 0; i < legendItems.length; i += 1) {
+                legendItems[i].addEventListener("click", legendClickCallback, false);
+            }
+        }
+        window.onload = () => {
+            chartsLoad();
+        }
+        document.addEventListener('resize', () => {
+          chartsLoad();
+        });
+    </script>
+}

@@ -1,0 +1,340 @@
+﻿@using BusinessObject.Models
+@using FoodForum_Web.Models.Discussions
+@using FoodForum_Web.Utils
+@model DiscussionPageModel
+<link rel="stylesheet" href="~/css/discussions.css" asp-append-version="true" />
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Home/Index">Trang chủ</a></li>
+        <li class="breadcrumb-item active">@Model.Topic.Title</li>
+    </ol>
+</nav>
+<!-- Page Title -->
+<h1 class="page-title">@Model.Topic.Title</h1>
+
+@if (Model.PagingViewModel.List != null && Model.PagingViewModel.List.Count() > 0)
+{
+    <!-- Top Pagination -->
+    <div class="pagination-container">
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+                <li class="page-item">
+                    <a class="page-link" asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@Model.PagingViewModel.PageNumber" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" asp-route-pagingAction="Back">
+                        Trước <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+                @for (int i = 1; i <= Model.PagingViewModel.TotalPages; i++)
+                {
+                    if (i == Model.PagingViewModel.PageNumber)
+                    {
+                        <li class="page-item active"><a asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@i" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" class="page-link">@i</a></li>
+                    }
+                    else
+                    {
+                        <li class="page-item"><a asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@i" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" class="page-link">@i</a></li>
+                    }
+                }
+                <li class="page-item">
+                    <a class="page-link" asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@Model.PagingViewModel.PageNumber" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" asp-route-pagingAction="Next">
+                        Sau <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <a asp-controller="Discussion" asp-action="Create" asp-route-topicId="@ViewBag.TopicId" class="btn btn-primary btn-round ms-auto">
+            <i class="fa fa-plus"></i>
+            Tạo bài viết
+        </a>
+    </div>
+}
+else
+{
+    <div class="pagination-container">
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+                <li class="page-item">
+                    <a class="page-link disabled" href="#">
+                        Trước <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+                <li class="page-item active"><a asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="1" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" class="page-link">1</a></li>
+                <li class="page-item">
+                    <a class="page-link disabled" href="#">
+                        Sau <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+}
+<!-- Filter Bar -->
+<div class="filter-container">
+    <div class="filter-header">
+        <div class="selected-tags">
+            @if (ViewBag.search != null)
+            {
+                <div class="selected-tag">
+                    @ViewBag.search
+                    <a asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@Model.PagingViewModel.PageNumber" asp-route-search="" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" class="remove-tag" type="button" title="Remove tag">
+                        <i class="bi bi-x"></i>
+                    </a>
+                </div>
+            }
+            @if (ViewBag.sortTimeUpdated != null && ViewBag.sortTimeUpdated != 0)
+            {
+                <div class="selected-tag">
+                    @{
+                        switch (ViewBag.sortTimeUpdated)
+                        {
+                            case 1:
+                                <text>Hôm nay</text>
+                                break;
+                            case 2:
+                                <text>Tuần này</text>
+                                break;
+                            case 3:
+                                <text>Tháng này</text>
+                                break;
+                            case 4:
+                                <text>Năm này</text>
+                                break;
+                        }
+                        <a asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@Model.PagingViewModel.PageNumber"
+                           asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="" asp-route-sortOrder="@ViewBag.sortOrder"
+                           class="remove-tag" type="button" title="Remove tag">
+                            <i class="bi bi-x"></i>
+                        </a>
+                    }
+                </div>
+            }
+            @if (ViewBag.sortOrder != null && ViewBag.sortOrder != 0)
+            {
+                <div class="selected-tag">
+                    @{
+                        switch (ViewBag.sortOrder)
+                        {
+                            case 1:
+                                <text>Tăng dần</text>
+                                break;
+                        }
+                        <a asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@Model.PagingViewModel.PageNumber" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="" class="remove-tag" type="button" title="Remove tag">
+                            <i class="bi bi-x"></i>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+        <button class="filter-btn" id="filterToggle">
+            Bộ lọc <i class="bi bi-chevron-down"></i>
+        </button>
+    </div>
+    <form method="get" asp-action="Index" class="filter-dropdown" id="filterDropdown">
+        <input type="hidden" name="topicId" value="@ViewBag.TopicId" />
+        <input type="hidden" name="pageNumber" value="@Model.PagingViewModel.PageNumber" />
+        <div class="filter-section">
+            <div class="filter-title">Chỉ hiện:</div>
+            <label class="filter-label">Tìm kiếm:</label>
+            <input type="text" class="form-control" name="search" value="@ViewBag.search" placeholder="Nhập tiêu đề">
+        </div>
+
+        <div class="filter-section">
+            <label class="filter-label">Lần cuối cập nhật:</label>
+            <select name="sortTimeUpdated" class="form-select">
+                @{
+                    if (ViewBag.sortTimeUpdated == 0)
+                    {
+                        <option value="0" selected>Tất cả</option>
+                    }
+                    else
+                    {
+                        <option value="0">Tất cả</option>
+                    }
+                    if (ViewBag.sortTimeUpdated == 1)
+                    {
+                        <option value="1" selected>Hôm nay</option>
+                    }
+                    else
+                    {
+                        <option value="1">Hôm nay</option>
+                    }
+                    if (ViewBag.sortTimeUpdated == 2)
+                    {
+                        <option value="2" selected>Tuần này</option>
+                    }
+                    else
+                    {
+                        <option value="2">Tuần này</option>
+                    }
+                    if (ViewBag.sortTimeUpdated == 3)
+                    {
+                        <option value="3" selected>Tháng này</option>
+                    }
+                    else
+                    {
+                        <option value="3">Tháng này</option>
+                    }
+                    if (ViewBag.sortTimeUpdated == 4)
+                    {
+                        <option value="4" selected>Năm này</option>
+                    }
+                    else
+                    {
+                        <option value="4">Năm này</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="filter-section">
+            <label class="filter-label">Sắp xếp theo ngày:</label>
+            <div class="sort-row">
+                <select name="sortOrder" class="form-select">
+                    @if (ViewBag.sortOrder != null)
+                    {
+                        @if (ViewBag.sortOrder == 0)
+                        {
+                            <option value="0" selected>Giảm dần</option>
+                            <option value="1">Tăng dần</option>
+                        }
+                        else
+                        {
+                            <option value="0">Giảm dần</option>
+                            <option value="1" selected>Tăng dần</option>
+                        }
+                    }
+                    else
+                    {
+                        <option value="0" selected>Giảm dần</option>
+                        <option value="1">Tăng dần</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="filter-submit-btn">Lọc</button>
+        <div style="clear: both;"></div>
+    </form>
+</div>
+
+<!-- Forum Table -->
+<div class="forum-table">
+    @if (Model.PagingViewModel.List != null && Model.PagingViewModel.List.Count() > 0)
+    {
+        foreach (var item in Model.PagingViewModel.List)
+        {
+            <div class="forum-row">
+                <div class="thread-avatar" style="background-color: #20c997;">
+                    @if (item.User.AvatarUrl != null)
+                    {
+                        <a href="/Profile/Detail?userId=@item.User.UserId" style="text-decoration:none">
+                            <img src="~/img/@item.User.AvatarUrl" alt="User" style="width: 40px; height: 40px; border-radius: 50%;">
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="/Profile/Detail?userId=@item.User.UserId" style="text-decoration:none">
+                            <img src="~/img/jm_denis.jpg" alt="User" style="width: 40px; height: 40px; border-radius: 50%;">
+                        </a>
+                    }
+                </div>
+                <div class="thread-content">
+                    <a href="/Discussion/Detail?discussionId=@item.DiscussionId" class="thread-title">@item.Title</a>
+                    <div class="thread-meta">@item.User.Fullname · @DateTimeUtils.GetDateVNString(item.UpdatedAt)</div>
+                </div>
+                <div class="thread-stats">
+                    <div class="stats-item">
+                        <div class="stats-label">Trả lời:</div>
+                        <div class="stats-value">@item.CommentCount</div>
+                    </div>
+                    <div class="stats-item">
+                        <div class="stats-label">Đọc:</div>
+                        <div class="stats-value">@item.ViewCount</div>
+                    </div>
+                </div>
+                <div class="thread-last-post">
+                    <div class="last-post-date">@DateTimeUtils.GetDateVNString(item.UpdatedAt)</div>
+                    <div class="last-post-info">
+                        <div class="last-post-user">@item.User.Fullname</div>
+                        <div class="user-avatar-small" style="background-color: #20c997;">
+                            @if (item.User.AvatarUrl != null)
+                            {
+                                <a href="/Profile/Detail?userId=@item.User.UserId" style="text-decoration:none">
+                                    <img src="~/img/@item.User.AvatarUrl" alt="User" style="width: 30px; height: 30px; border-radius: 50%;">
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="/Profile/Detail?userId=@item.User.UserId" style="text-decoration:none">
+                                    <img src="~/img/jm_denis.jpg" alt="User" style="width: 30px; height: 30px; border-radius: 50%;">
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                @if(item.PriorityLevel != null) {
+                    <div class="thread-priority">
+                        <span class="badge bg-warning bg-priority"><i class="bi bi-star-fill"></i> Ưu tiên</span>
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>
+
+<!-- Bottom Pagination -->
+@if (Model.PagingViewModel.List != null && Model.PagingViewModel.List.Count() > 0)
+{
+    <!-- Top Pagination -->
+    <div class="pagination-container">
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+                <li class="page-item">
+                    <a class="page-link" asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@Model.PagingViewModel.PageNumber" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" asp-route-pagingAction="Back">
+                        Trước <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+                @for (int i = 1; i <= Model.PagingViewModel.TotalPages; i++)
+                {
+                    if (i == Model.PagingViewModel.PageNumber)
+                    {
+                        <li class="page-item active"><a asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@i" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" class="page-link">@i</a></li>
+                    }
+                    else
+                    {
+                        <li class="page-item"><a asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@i" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" class="page-link">@i</a></li>
+                    }
+                }
+                <li class="page-item">
+                    <a class="page-link" asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="@Model.PagingViewModel.PageNumber" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" asp-route-pagingAction="Next">
+                        Sau <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+}
+else
+{
+    <div class="pagination-container">
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+                <li class="page-item">
+                    <a class="page-link disabled" href="#">
+                        Trước <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+                <li class="page-item active"><a asp-controller="Discussion" asp-action="Index" asp-route-topicId="@ViewBag.TopicId" asp-route-pageNumber="1" asp-route-search="@ViewBag.search" asp-route-sortTimeUpdated="@ViewBag.sortTimeUpdated" asp-route-sortOrder="@ViewBag.sortOrder" class="page-link">1</a></li>
+                <li class="page-item">
+                    <a class="page-link disabled" href="#">
+                        Sau <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/discussion.js"></script>
+}

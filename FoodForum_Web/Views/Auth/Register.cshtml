@@ -1,0 +1,58 @@
+﻿@model FoodForum_Web.Models.Users.RegisterModel
+@{
+    Layout = "_NoHeader_Layout";
+}
+<!--  Body Wrapper -->
+<div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+     data-sidebar-position="fixed" data-header-position="fixed">
+    <div class="position-relative overflow-hidden radial-gradient min-vh-100 d-flex align-items-center justify-content-center">
+        <div class="d-flex align-items-center justify-content-center w-100">
+            <div class="row justify-content-center w-100">
+                <div class="col-md-8 col-lg-6 col-xxl-3">
+                    <div class="card mb-0">
+                        <div class="card-body">
+                            <a href="/Home/Index" class="text-nowrap logo-img text-center d-block py-3 w-100">
+                                <img src="~/img/logo.jpg" width="180" alt="">
+                            </a>
+                            <form method="post" asp-controller="Auth" asp-action="Register" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="fileImageInput">Chọn ảnh đại diện</label>
+                                    <input type="file" asp-for="AvatarUrl" id="fileImageInput" accept=".png,.jpg,.jpeg" class="form-control">
+                                </div>
+                                <div class="mb-3">
+                                    <img id="previewImage" src="" alt="Image Preview" style="display: none; max-width: 200px; margin-top: 10px;">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputEmail1" class="form-label">Tên tài khoản</label>
+                                    <input type="text" asp-for="Username" class="form-control">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputEmail1" class="form-label">Email</label>
+                                    <input type="email" asp-for="Email" class="form-control">
+                                </div>
+                                <div class="mb-4">
+                                    <label for="exampleInputPassword1" class="form-label">Mật khẩu</label>
+                                    <div class="input-group">
+                                        <input type="password" asp-for="Password" class="form-control password">
+                                        <button class="btn btn-outline-primary toggle-password" type="button">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputEmail1" class="form-label">Họ và tên</label>
+                                    <input type="text" asp-for="Fullname" class="form-control">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 py-8 fs-4 mb-4 rounded-2" style="background-color:#007a33">Đăng nhập</button>
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <p class="fs-4 mb-0 fw-bold">Đã có tài khoản?</p>
+                                    <a class="text-primary fw-bold ms-2" href="/Auth/Login">Đăng nhập</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

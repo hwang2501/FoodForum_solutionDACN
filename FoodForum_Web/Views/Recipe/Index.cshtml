@@ -1,0 +1,384 @@
+﻿@using BusinessObject.Models
+@using BusinessObject.Models.Enum
+@using FoodForum_Web.Utils
+@model FoodForum_Web.Models.Recipes.IndexViewModel
+<link rel="stylesheet" href="~/css/recipes.css" asp-append-version="true" />
+@{
+    var curUser = ViewUtils.GetSessionUser(Context);
+}
+<div class="d-flex align-items-center">
+    <h1 class="mb-4 section-title">Công thức nấu ăn</h1>
+    @if (curUser != null)
+    {
+        <a asp-controller="Recipe" asp-action="Create" class="btn btn-primary btn-round ms-auto">
+            <i class="fa fa-plus"></i>
+            Chia sẽ công thức mới
+        </a>
+    }
+</div>
+<hr />
+<form method="get" asp-action="Index" class="input-group mb-3 search-field">
+    <input type="hidden" asp-for="types" />
+    <input type="hidden" asp-for="difficulty"/>
+    <input type="hidden" asp-for="cookingTime" />
+    <input type="hidden" asp-for="cookingTimeFrom" />
+    <input type="hidden" asp-for="cookingTimeTo" />
+    <input type="hidden" asp-for="prepareTime" />
+    <input type="hidden" asp-for="prepareTimeFrom" />
+    <input type="hidden" asp-for="prepareTimeTo" />
+    <input type="text" class="form-control" name="search" value="@Model.search" placeholder="Nhập tên công thức hoặc thành phần chế biến" aria-label="Search Input">
+    <button class="btn btn-outline-success" type="submit"><i class="bi bi-search"></i></button>
+</form>
+
+<div class="row">
+    <div class="col-lg-3 col-md-4">
+        <form method="get" asp-action="Index" class="filter-sidebar">
+            <input type="hidden" name="search" value="@Model.search" />
+            <div class="filter-header">
+                <i class="bi bi-funnel-fill fs-5"></i>
+                <h2>Bộ lọc công thức</h2>
+            </div>
+            <div class="filter-section">
+                <h3>
+                    <i class="bi bi-basket2 text-success"></i>
+                    Chuyên mục
+                </h3>
+                @* <div class="ingredient-search"> *@
+                @*     <input type="text" class="form-control" placeholder="Tìm nguyên liệu..."> *@
+                @* </div> *@
+                @if (Model.RecipeTypes != null && Model.RecipeTypes.Count() > 0)
+                {
+                    foreach (var type in Model.RecipeTypes)
+                    {
+                        <div class="form-check">
+                            @if(Model.types != null && Model.types.Contains(type.RecipeTypeId)) {
+                                <input class="form-check-input" type="checkbox" name="types" value="@type.RecipeTypeId" id="@type.RecipeTypeId" checked>
+                            } else {
+                                <input class="form-check-input" type="checkbox" name="types" value="@type.RecipeTypeId" id="@type.RecipeTypeId">
+                            }
+                            <label class="form-check-label" for="@type.RecipeTypeId">
+                                @type.Title
+                            </label>
+                        </div>
+                    }
+                }
+                <div class="form-check">
+                    @if(Model.types != null && Model.types.Length > 0) {
+                        if(Model.types.Contains(-1)) {
+                            <input class="form-check-input" type="checkbox" name="types" value="-1" id="typeAll" checked>
+                        } else {
+                            <input class="form-check-input" type="checkbox" name="types" value="-1" id="typeAll">
+                        }
+                    } else {
+                        <input class="form-check-input" type="checkbox" name="types" value="-1" id="typeAll" checked>
+                    }
+                    <label class="form-check-label" for="typeAll">
+                        Tất cả
+                    </label>
+                </div>
+            </div>
+            <div class="filter-section">
+                <h3>
+                    <i class="bi bi-speedometer2 text-success"></i>
+                    Độ khó
+                </h3>
+                <div class="form-check">
+                    @if (Model.difficulty == 1)
+                    {
+                        <input class="form-check-input" type="radio" name="difficulty" id="difficulty1" value="1" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="difficulty" id="difficulty1" value="1">
+                    }
+                    <label class="form-check-label" for="difficulty1">
+                        Dễ
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.difficulty == 2)
+                    {
+                        <input class="form-check-input" type="radio" name="difficulty" id="difficulty2" value="2" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="difficulty" id="difficulty2" value="2">
+                    }
+                    <label class="form-check-label" for="difficulty2">
+                        Vừa
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.difficulty == 3)
+                    {
+                        <input class="form-check-input" type="radio" name="difficulty" id="difficulty3" value="3" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="difficulty" id="difficulty3" value="3">
+                    }
+                    <label class="form-check-label" for="difficulty3">
+                        Khó
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.difficulty == null || Model.difficulty == -1)
+                    {
+                        <input class="form-check-input" type="radio" name="difficulty" id="difficulty4" value="-1" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="difficulty" id="difficulty4" value="-1">
+                    }
+                    <label class="form-check-label" for="difficulty4">
+                        Tất cả
+                    </label>
+                </div>
+            </div>
+            <div class="filter-section">
+                <h3>
+                    <i class="bi bi-clock text-success"></i>
+                    Thời gian nấu
+                </h3>
+                <div class="form-check">
+                    @if (Model.cookingTime == 1)
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time1" value="1" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time1" value="1">
+                    }
+                    <label class="form-check-label" for="time1">
+                        Dưới 15 phút
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.cookingTime == 2)
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time2" value="2" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time2" value="2">
+                    }
+                    <label class="form-check-label" for="time2">
+                        15-30 phút
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.cookingTime == 3)
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time3" value="3" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time3" value="3">
+                    }
+                    <label class="form-check-label" for="time3">
+                        30-60 phút
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.cookingTime == 4)
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time4" value="4" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time4" value="4">
+                    }
+                    <label class="form-check-label" for="time4">
+                        Trên 60 phút
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.cookingTime == null || Model.cookingTime == -1)
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time5" value="-1" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="cookingTime" id="time5" value="-1">
+                    }
+                    <label class="form-check-label" for="time5">
+                        Tất cả
+                    </label>
+                </div>
+
+                <div class="mt-3">
+                    <label class="form-label fw-semibold text-secondary small">Hoặc tùy chỉnh:</label>
+                    <div class="time-range">
+                        <input type="number" name="cookingTimeFrom" value="@Model.cookingTimeFrom" class="form-control form-control-sm" placeholder="Từ" min="0" max="60">
+                        <span class="text-secondary">-</span>
+                        <input type="number" name="cookingTimeTo" value="@Model.cookingTimeTo" class="form-control form-control-sm" placeholder="Đến" min="0" max="60">
+                        <span class="text-secondary small">phút</span>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-section">
+                <h3>
+                    <i class="bi bi-clock text-success"></i>
+                    Thời gian chuẩn bị
+                </h3>
+                <div class="form-check">
+                    @if (Model.prepareTime == 1)
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime1" value="1" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime1" value="1">
+                    }
+                    <label class="form-check-label" for="prepareTime1">
+                        Dưới 15 phút
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.prepareTime == 2)
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime2" value="2" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime2" value="2">
+                    }
+                    <label class="form-check-label" for="prepareTime2">
+                        15-30 phút
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.prepareTime == 3)
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime3" value="3" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime3" value="3">
+                    }
+                    <label class="form-check-label" for="prepareTime3">
+                        30-60 phút
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.prepareTime == 4)
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime4" value="4" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime4" value="4">
+                    }
+                    <label class="form-check-label" for="prepareTime4">
+                        Trên 60 phút
+                    </label>
+                </div>
+                <div class="form-check">
+                    @if (Model.prepareTime == null || Model.prepareTime == -1)
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime5" value="-1" checked>
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="radio" name="prepareTime" id="prepareTime5" value="-1">
+                    }
+                    <label class="form-check-label" for="prepareTime5">
+                        Tất cả
+                    </label>
+                </div>
+
+                <div class="mt-3">
+                    <label class="form-label fw-semibold text-secondary small">Hoặc tùy chỉnh:</label>
+                    <div class="time-range">
+                        <input type="number" name="prepareTimeFrom" value="@Model.prepareTimeFrom" class="form-control form-control-sm" placeholder="Từ" min="0" max="60">
+                        <span class="text-secondary">-</span>
+                        <input type="number" name="prepareTimeTo" value="@Model.prepareTimeTo" class="form-control form-control-sm" placeholder="Đến" min="0" max="60">
+                        <span class="text-secondary small">phút</span>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-apply flex-fill" type="submit">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Áp dụng
+                </button>
+                <a asp-action="Index" asp-route-search="@Model.search" class="btn btn-clear flex-fill">
+                    <i class="bi bi-x-circle me-1"></i>
+                    Xóa bộ lọc
+                </a>
+            </div>
+        </form>
+    </div>
+    @if (Model.List != null && Model.List.Count() > 0)
+    {
+        <div class="col-lg-9 col-md-8">
+            @foreach (var type in Model.List)
+            {
+            <div class="col-lg-12 mt-4">
+                <h1 class="section-title">@type.Title</h1>
+            </div>
+            <div class="col-lg-12 recipe-container">
+                @if (type.Recipes != null && type.Recipes.Count() > 0)
+                {
+                    foreach (var recipe in type.Recipes)
+                    {
+                        <a class="recipe-card" href="/Recipe/Detail?recipeId=@recipe.RecipeId" style="text-decoration:none">
+                            <div class="recipe-img">
+                                @if (recipe.ImageUrl != null)
+                                {
+                                    <img src="~/img/@recipe.ImageUrl" alt="@recipe.Title">
+                                }
+                                else
+                                {
+                                    <img src="~/img/default-recipe.jpg" alt="@recipe.Title">
+                                }
+                            </div>
+                            <div class="recipe-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <h3 class="recipe-title">@recipe.Title</h3>
+                            <div class="recipe-info">
+                                <div class="info-item">
+                                    <i><img src="~/img/icons/icon-saucepan-green.svg" /></i>
+                                    <span>@recipe.CookingMinutes Phút</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="bi bi-bar-chart"></i>
+                                    <span class="difficulty">
+                                        @switch (recipe.Difficulty)
+                                        {
+                                            case CookingDifficulty.Easy:
+                                                <span>Dễ</span>
+                                                break;
+                                            case CookingDifficulty.Medium:
+                                                <span>Vừa</span>
+                                                break;
+                                            case CookingDifficulty.Hard:
+                                                <span>Khó</span>
+                                                break;
+                                        }
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="recipe-info">
+                                <div class="info-item">
+                                    <i class="bi bi-clock"></i>
+                                    <span>@recipe.PreparationMinutes Phút</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="bi bi-people"></i>
+                                    <span>@recipe.Servings Người</span>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                }
+            </div>
+            }
+        </div>
+    }
+</div>

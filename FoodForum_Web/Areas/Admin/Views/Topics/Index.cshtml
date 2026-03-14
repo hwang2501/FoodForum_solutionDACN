@@ -1,0 +1,195 @@
+﻿@using BusinessObject.Models
+@model FoodForum_Web.Areas.Admin.Models.PagingViewModel<DiscussionTopic>
+@* <div class="page-header">
+    <h3 class="fw-bold mb-3">Forms</h3>
+    <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+            <a href="#">
+                <i class="icon-home"></i>
+            </a>
+        </li>
+        <li class="separator">
+            <i class="icon-arrow-right"></i>
+        </li>
+        <li class="nav-item">
+            <a href="#">Forms</a>
+        </li>
+        <li class="separator">
+            <i class="icon-arrow-right"></i>
+        </li>
+        <li class="nav-item">
+            <a href="#">Basic Form</a>
+        </li>
+    </ul>
+</div> *@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex align-items-center">
+                    <h4 class="card-title">Danh sách chủ đề</h4>
+                    <a asp-controller="Topics" asp-action="Create" class="btn btn-primary btn-round ms-auto">
+                        <i class="fa fa-plus"></i>
+                        Thêm chủ đề
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-12 col-md-6">
+                        <form id="pageSizeForm" method="get" asp-controller="Topics" asp-action="Index" class="dataTables_length" id="basic-datatables_length">
+                            <input type="hidden" name="search" value="@Model.Search" />
+                            <input type="hidden" name="pageNumber" value="@Model.PageNumber" />
+                            <div class="col-md-4 d-flex align-items-center">
+                                <label style="margin-right: 10px">Hiện</label>
+                                <select style="margin-right: 10px" onchange="submitForm('pageSizeForm')" name="pageSize" aria-controls="basic-datatables" class="form-control form-control-sm">
+                                    @if (Model.PageSize == 10)
+                                    {
+                                        <option value="10" selected>10</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="10">10</option>
+                                    }
+                                    @if (Model.PageSize == 25)
+                                    {
+                                        <option value="25" selected>25</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="25">25</option>
+                                    }
+                                    @if (Model.PageSize == 50)
+                                    {
+                                        <option value="50" selected>50</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="50">50</option>
+                                    }
+                                    @if (Model.PageSize == 100)
+                                    {
+                                        <option value="100" selected>100</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="100">100</option>
+                                    }
+                                </select>
+                                <label>chủ đề</label>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-sm-12 col-md-6">
+                        <form id="searchForm" method="get" asp-controller="Topics" asp-action="Index" id="basic-datatables_filter" class="dataTables_filter d-flex justify-content-end">
+                            <input type="hidden" name="pageSize" value="@Model.PageSize" />
+                            <input type="hidden" name="pageNumber" value="@Model.PageNumber" />
+                            <label>Tìm kiếm: <input type="search" name="search" value="@Model.Search" onchange="onEnter(this, 'searchForm')" class="form-control form-control-sm" placeholder="" aria-controls="basic-datatables"></label>
+                        </form>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="table-responsive">
+                        <table id="basic-datatables"
+                               class="display table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Tiêu đề</th>
+                                    <th>Tổng số bài viết</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>Tiêu đề</th>
+                                    <th>Tổng số bài viết</th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                            <tbody>
+                                @if (Model.List != null && Model.List.Count() > 0)
+                                {
+                                    foreach (var item in Model.List)
+                                    {
+                                        <tr>
+                                            <td>@item.Title</td>
+                                            <td>@item.TotalDiscussions bài viết</td>
+                                            <td>
+                                                <div class="form-button-action">
+                                                    <a href="/Admin/Topics/Update?topicId=@item.TopicId" class="btn btn-link btn-primary btn-lg">
+                                                        <i class="fa fa-edit"></i>
+                                                    </a>
+                                                    <a href="/Admin/Topics/Delete?topicId=@item.TopicId" class="btn btn-link btn-danger">
+                                                        <i class="fa fa-times"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-5">
+                        <div class="dataTables_info" id="basic-datatables_info" role="status" aria-live="polite">Hiện @Model.CurrentPosition tới 
+                            @if(Model.TotalAmount > Model.PageSize) {
+                                <text>@Model.PageSize</text>
+                            }  else {
+                                <text>@Model.TotalAmount</text>
+                            }
+                        của @Model.TotalAmount chủ đề</div>
+                    </div>
+                    <div class="col-sm-12 col-md-7">
+                        <div class="dataTables_paginate paging_simple_numbers" id="basic-datatables_paginate">
+                            @if(Model.List != null && Model.List.Count() > 0) {
+                                <ul class="pagination justify-content-end">
+                                    @if(Model.PageNumber > 1) {
+                                        <li class="paginate_button page-item previous" id="basic-datatables_previous">
+                                            <a asp-controller="Topics" asp-action="Index" asp-route-pageNumber="@Model.PageNumber" asp-route-search="@Model.Search" asp-route-pageSize="@Model.PageSize" asp-route-pagingAction="Back" class="page-link">Trước</a>
+                                        </li>
+                                    } else {
+                                        <li class="paginate_button page-item previous disabled" id="basic-datatables_previous">
+                                            <a href="#" class="page-link">Trước</a>
+                                        </li>
+                                    }
+                                    @for(int i = 1; i <= Model.TotalPages; i++) {
+                                        if(i == Model.PageNumber) {
+                                            <li class="paginate_button page-item active"><a asp-controller="Topics" asp-action="Index" asp-route-pageNumber="@i" asp-route-search="@Model.Search" asp-route-pageSize="@Model.PageSize" class="page-link">@i</a></li>
+                                        } else {
+                                            <li class="paginate_button page-item"><a asp-controller="Topics" asp-action="Index" asp-route-pageNumber="@i" asp-route-search="@Model.Search" asp-route-pageSize="@Model.PageSize" class="page-link">@i</a></li>
+                                        }
+                                    }
+                                    @if (Model.PageNumber < Model.TotalPages)
+                                    {
+                                        <li class="paginate_button page-item next" id="basic-datatables_next"><a asp-controller="Topics" asp-action="Index" asp-route-pageNumber="@Model.PageNumber" asp-route-search="@Model.Search" asp-route-pageSize="@Model.PageSize" asp-route-pagingAction="Next" class="page-link">Sau</a></li>
+                                    }
+                                    else
+                                    {
+                                        <li class="paginate_button page-item next disabled" id="basic-datatables_next"><a href="#" class="page-link">Sau</a></li>
+                                    }
+                                </ul>
+                            } else {
+                                <ul class="pagination justify-content-end">
+                                    <li class="paginate_button page-item previous disabled" id="basic-datatables_previous">
+                                        <a href="#" aria-controls="basic-datatables" data-dt-idx="0" tabindex="0" class="page-link">Previous</a>
+                                    </li>
+                                    <li class="paginate_button page-item active"><a href="#" aria-controls="basic-datatables" data-dt-idx="1" tabindex="0" class="page-link">1</a></li>
+                                    <li class="paginate_button page-item next disabled" id="basic-datatables_next"><a href="#" aria-controls="basic-datatables" data-dt-idx="7" tabindex="0" class="page-link">Sau</a></li>
+                                </ul>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* @section Scripts {
+    <script>
+        $(document).ready(function () {
+          $("#basic-datatables").DataTable({});
+        });
+    </script>
+} *@

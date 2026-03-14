@@ -1,0 +1,459 @@
+﻿@using FoodForum_Web.Utils
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>@ViewBag.Title</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+          name="viewport" />
+    <link rel="icon"
+          href="~/img/knorr-favicon.ico"
+          type="image/x-icon" />
+
+    <!-- Fonts and icons -->
+    <script src="~/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+        WebFont.load({
+          google: { families: ["Public Sans:300,400,500,600,700"] },
+          custom: {
+            families: [
+              "Font Awesome 5 Solid",
+              "Font Awesome 5 Regular",
+              "Font Awesome 5 Brands",
+              "simple-line-icons",
+            ],
+            urls: ["/css/fonts.min.css"],
+          },
+          active: function () {
+            sessionStorage.fonts = true;
+          },
+        });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/plugins.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/kaiadmin.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin_site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+    @{
+        var curUser = ViewUtils.GetSessionUser(Context);
+    }
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar" data-background-color="dark">
+            <div class="sidebar-logo">
+                <!-- Logo Header -->
+                <div class="logo-header" data-background-color="dark">
+                    <a href="/Home/Index" class="logo" style="width: 80%;display: flex;justify-content: center;">
+                        <img src="~/img/logo.jpg"
+                             alt="navbar brand"
+                             class="navbar-brand"
+                             style="width: 100px;height: 60px;" />
+                    </a>
+                    <div class="nav-toggle">
+                        <button class="btn btn-toggle toggle-sidebar">
+                            <i class="gg-menu-right"></i>
+                        </button>
+                        <button class="btn btn-toggle sidenav-toggler">
+                            <i class="gg-menu-left"></i>
+                        </button>
+                    </div>
+                    <button class="topbar-toggler more">
+                        <i class="gg-more-vertical-alt"></i>
+                    </button>
+                </div>
+                <!-- End Logo Header -->
+            </div>
+            <div class="sidebar-wrapper scrollbar scrollbar-inner">
+                <div class="sidebar-content">
+                    <ul class="nav nav-secondary">
+                        <li class="nav-item">
+                            <a href="/Home/Index">
+                                <i class="fas fa-door-open"></i>
+                                <p>Trở về diễn đàn</p>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="/Admin/Home/Index">
+                                <i class="fas fa-home"></i>
+                                <p>Bảng điều khiển</p>
+                            </a>
+                        </li>
+                        <li class="nav-section">
+                            <span class="sidebar-mini-icon">
+                                <i class="fa fa-ellipsis-h"></i>
+                            </span>
+                            <h4 class="text-section">Quản lý</h4>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#accounts">
+                                <i class="fas fa-table"></i>
+                                <p>Tài khoản</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="accounts">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="/Admin/Users/Index">
+                                            <span class="sub-item">Danh sách tài khoản</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/Admin/Users/Create">
+                                            <span class="sub-item">Thêm tài khoản mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#topics">
+                                <i class="fas fa-table"></i>
+                                <p>Chủ đề</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="topics">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="/Admin/Topics/Index">
+                                            <span class="sub-item">Danh sách chủ đề</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/Admin/Topics/Create">
+                                            <span class="sub-item">Thêm chủ đề mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#recipeTypes">
+                                <i class="fas fa-table"></i>
+                                <p>Chuyên mục nấu ăn</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="recipeTypes">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="/Admin/RecipeTypes/Index">
+                                            <span class="sub-item">Danh sách chuyên mục</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/Admin/RecipeTypes/Create">
+                                            <span class="sub-item">Thêm chuyên mục mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#recipes">
+                                <i class="fas fa-table"></i>
+                                <p>Nội dung</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="recipes">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="/Admin/Recipes/Index">
+                                            <span class="sub-item">Danh sách công thức</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/Admin/Discussions/Index">
+                                            <span class="sub-item">Danh sách bài viết</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+@*                         <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#maps">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <p>Maps</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="maps">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="maps/googlemaps.html">
+                                            <span class="sub-item">Google Maps</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="maps/jsvectormap.html">
+                                            <span class="sub-item">Jsvectormap</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#charts">
+                                <i class="far fa-chart-bar"></i>
+                                <p>Charts</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="charts">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a href="charts/charts.html">
+                                            <span class="sub-item">Chart Js</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="charts/sparkline.html">
+                                            <span class="sub-item">Sparkline</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="widgets.html">
+                                <i class="fas fa-desktop"></i>
+                                <p>Widgets</p>
+                                <span class="badge badge-success">4</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#submenu">
+                                <i class="fas fa-bars"></i>
+                                <p>Menu Levels</p>
+                                <span class="caret"></span>
+                            </a>
+                            <div class="collapse" id="submenu">
+                                <ul class="nav nav-collapse">
+                                    <li>
+                                        <a data-bs-toggle="collapse" href="#subnav1">
+                                            <span class="sub-item">Level 1</span>
+                                            <span class="caret"></span>
+                                        </a>
+                                        <div class="collapse" id="subnav1">
+                                            <ul class="nav nav-collapse subnav">
+                                                <li>
+                                                    <a href="#">
+                                                        <span class="sub-item">Level 2</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <span class="sub-item">Level 2</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a data-bs-toggle="collapse" href="#subnav2">
+                                            <span class="sub-item">Level 1</span>
+                                            <span class="caret"></span>
+                                        </a>
+                                        <div class="collapse" id="subnav2">
+                                            <ul class="nav nav-collapse subnav">
+                                                <li>
+                                                    <a href="#">
+                                                        <span class="sub-item">Level 2</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <a href="#">
+                                            <span class="sub-item">Level 1</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li> *@
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- End Sidebar -->
+
+        <div class="main-panel">
+            <div class="main-header">
+                <div class="main-header-logo">
+                    <!-- Logo Header -->
+                    <div class="logo-header" data-background-color="dark">
+                        <a href="index.html" class="logo">
+                            <img src="~/img/kaiadmin/logo_light.svg"
+                                 alt="navbar brand"
+                                 class="navbar-brand"
+                                 height="20" />
+                        </a>
+                        <div class="nav-toggle">
+                            <button class="btn btn-toggle toggle-sidebar">
+                                <i class="gg-menu-right"></i>
+                            </button>
+                            <button class="btn btn-toggle sidenav-toggler">
+                                <i class="gg-menu-left"></i>
+                            </button>
+                        </div>
+                        <button class="topbar-toggler more">
+                            <i class="gg-more-vertical-alt"></i>
+                        </button>
+                    </div>
+                    <!-- End Logo Header -->
+                </div>
+                <!-- Navbar Header -->
+                <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                    <div class="container-fluid">
+
+                        <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                            @if(curUser != null) {
+                                @await Component.InvokeAsync("Notifications")
+                                <li class="nav-item topbar-user dropdown hidden-caret">
+                                    <a class="dropdown-toggle profile-pic"
+                                       data-bs-toggle="dropdown"
+                                       href="#"
+                                       aria-expanded="false">
+                                        <div class="avatar-sm">
+                                            @if (curUser.AvatarUrl != null)
+                                            {
+                                                <img src="~/img/@curUser.AvatarUrl"
+                                                     alt="..."
+                                                     class="avatar-img rounded-circle" />
+                                            }
+                                            else
+                                            {
+                                                <img src="~/img/profile.jpg"
+                                                     alt="..."
+                                                     class="avatar-img rounded-circle" />
+                                            }
+                                        </div>
+                                        <span class="profile-username">
+                                            <span class="op-7">Xin chào,</span>
+                                            <span class="fw-bold">@curUser.Fullname</span>
+                                        </span>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-user animated fadeIn">
+                                        <div class="dropdown-user-scroll scrollbar-outer">
+                                        <li>
+                                            <div class="user-box">
+                                                <div class="avatar-lg">
+                                                        @if (curUser != null && curUser.AvatarUrl != null)
+                                                        {
+                                                        <img src="~/img/@curUser.AvatarUrl"
+                                                             alt="..."
+                                                             class="avatar-img rounded" />
+                                                        }
+                                                        else
+                                                        {
+                                                        <img src="~/img/profile.jpg"
+                                                             alt="..."
+                                                             class="avatar-img rounded" />
+                                                        }
+                                                </div>
+                                                <div class="u-text">
+                                                    <h4>@curUser.Fullname</h4>
+                                                    <p class="text-muted">@curUser.Email</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="/Profile/Detail?userId=@curUser.UserId">Thông tin cá nhân</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="/Auth/Logout">Đăng xuất</a>
+                                        </li>
+                        </div>
+                        </ul>
+                        </li>
+                            }
+                    </ul>
+            </div>
+            </nav>
+            <!-- End Navbar -->
+        </div>
+
+        <div class="container">
+            <div class="page-inner">
+                    @RenderBody()
+            </div>
+        </div>
+    </div>
+    <!-- End Custom template -->
+    </div>
+    <!--   Core JS Files   -->
+    <script src="~/js/core/jquery-3.7.1.min.js"></script>
+    <script src="~/js/core/popper.min.js"></script>
+    <script src="~/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="~/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Chart JS -->
+    <script src="~/js/plugin/chart.js/chart.min.js"></script>
+
+    <!-- jQuery Sparkline -->
+    <script src="~/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
+
+    <!-- Chart Circle -->
+    <script src="~/js/plugin/chart-circle/circles.min.js"></script>
+
+    <!-- Datatables -->
+    <script src="~/js/plugin/datatables/datatables.min.js"></script>
+
+    <!-- Bootstrap Notify -->
+    <script src="~/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
+
+    <!-- jQuery Vector Maps -->
+    <script src="~/js/plugin/jsvectormap/jsvectormap.min.js"></script>
+    <script src="~/js/plugin/jsvectormap/world.js"></script>
+
+
+    <!-- Sweet Alert -->
+    <script src="~/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="~/js/kaiadmin.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/admin_site.js" asp-append-version="true"></script>
+    <script src="~/js/microsoft-signalr/signalr.min.js" asp-append-version="true"></script>
+    <script src="~/js/notification.js" asp-append-version="true"></script>
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <script>
+            let message = @Html.Raw(Json.Serialize(TempData["ErrorMessage"]));
+            window.onload = function() {
+                swal("Lỗi!", message, {
+                icon: "error",
+                buttons: {
+                  confirm: {
+                    className: "btn btn-danger",
+                  },
+                },
+              });
+            }
+        </script>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <script>
+            let message = @Html.Raw(Json.Serialize(TempData["SuccessMessage"]));
+            window.onload = function() {
+                swal("Thành công.", message, {
+                icon: "success",
+                buttons: {
+                  confirm: {
+                    className: "btn btn-success",
+                  },
+                },
+              });
+            }
+        </script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

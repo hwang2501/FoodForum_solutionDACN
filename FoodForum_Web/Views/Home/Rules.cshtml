@@ -1,0 +1,171 @@
+﻿@using FoodForum_Web.Utils
+<link rel="stylesheet" href="~/css/discussion-detail.css" asp-append-version="true" />
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Home/Index">Trang chủ</a></li>
+        <li class="breadcrumb-item active">Nội quy diễn đàn</li>
+    </ol>
+</nav>
+<!-- Thread Title -->
+<h1 class="page-title">Nội quy diễn đàn Vietnam like</h1>
+<!-- Thread Info -->
+<div class="thread-info">
+    <i class="bi bi-person"></i>
+    vietnamlike
+    <span class="mx-2">•</span>
+    <i class="bi bi-clock"></i>
+    <span>@DateTimeUtils.GetDateVNString(DateTime.Now)</span>
+</div>
+
+<!-- Post Container -->
+<div class="post-container">
+    <!-- Post Header -->
+    <div class="post-header">
+        <div class="post-date">@DateTimeUtils.GetDateTimeVNString(DateTime.Now)</div>
+        <div class="post-actions">
+            <a href="#" class="share-btn">
+                <i class="bi bi-share"></i>
+            </a>
+            <span class="post-number">#1</span>
+        </div>
+    </div>
+
+    <!-- Post Content -->
+    <div class="post-content">
+        <!-- User Info -->
+        <div class="user-info">
+            <img src="~/img/jm_denis.jpg" alt="Admin" class="user-avatar">
+            <div class="user-details">
+                <div class="username">
+                    <a href="#">vietnamlike</a>
+                </div>
+                <div class="user-title">Ban Quản Trị</div>
+                @* <div class="user-badge">Staff member</div> *@
+            </div>
+        </div>
+
+        <!-- Post Body -->
+        <div class="post-body">
+            <h4>Nội Quy Diễn Đàn (Điều Khoản Sử Dụng)</h4>
+
+            <p>Bạn phải đồng ý toàn bộ nội qui (các điều khoản) này trước khi đăng ký trở thành Thành viên của Diễn đàn mỹ phẩm.</p>
+
+            <h4>TIÊU CHÍ, QUYỀN & TRÁCH NHIỆM CỦA THÀNH VIÊN CỦA DIỄN ĐÀN RAO VẶT:</h4>
+
+            <p>Diễn đàn lịch vạn niên là sân chơi chung cho mọi người về các thiết bị liên quan đến mỹ phẩm, thời trang, trang sức, nước hoa, spa, thẩm mỹ viện làm đẹp...</p>
+
+            <p>Bản nội quy này được thông báo công khai đến mọi người và là căn cứ để xử lý và giải quyết thắc mắc của thành viên.</p>
+
+            <p>Bài viết vi phạm có thể được chỉnh sửa, xóa, và thành viên sẽ bị xử lý… mà không cần thông báo trước.</p>
+
+            <p>Mọi người khi tham gia diễn đàn đều phải tuân thủ bản nội quy này. Nội dung của nội quy có thể thay đổi bất cứ lúc nào mà không cần báo trước. Thành viên phải chịu trách nhiệm về nội dung bài viết của mình.</p>
+
+            <h4>NỘI QUY</h4>
+            <ul>
+                <li>KHÔNG vi phạm luật pháp nước CHXHCN Việt Nam</li>
+                <li>KHÔNG vi phạm thuần phong mỹ tục Việt Nam</li>
+                <li>KHÔNG liên quan đến chính trị, tôn giáo</li>
+                <li>KHÔNG liên quan đến HACK, bẻ khóa, kiếm tiền trên mạng...</li>
+                <li>KHÔNG đả kích lẫn nhau</li>
+                <li>KHÔNG được đăng ký định danh (nick, username) trùng với các Điều hành viên, Quản trị viên hay cố tình trùng với thành viên khác</li>
+                <li>KHÔNG được đăng ký nhiều hơn 1 định danh</li>
+                <li>PHẢI gõ tiếng Việt có dấu, không viết nhịu, hạn chế tiếng nước ngoài, KHÔNG viết toàn chữ HOA</li>
+            </ul>
+
+            <h4>Quy định về bài viết:</h4>
+            <ul>
+                <li>Không spam bài, up bài ngoài khu vực mua bán</li>
+                <li>Không gửi bài vô nghĩa: bóc tem, xé tem, tem,...</li>
+                <li>Không gửi trùng nội dung ở nhiều nơi</li>
+                <li>Phải kiểm tra trước khi viết bài xem đã có chưa</li>
+                <li>Không chia sẻ phần mềm cr@ck, ha@ck, xin/cho key phần mềm</li>
+                <li>Developer muốn chia sẻ phần mềm cần được BQT cho phép</li>
+                <li>Phải gửi bài theo mẫu quy định nếu có</li>
+                <li>Sử dụng nút "Cảm ơn" thay vì viết bài cảm ơn</li>
+                <li>Bài trả lời cần rõ ràng, đúng chủ đề</li>
+                <li>Không tự ý gửi bài khuyến mãi, hỗ trợ khách hàng nếu chưa được BQT duyệt</li>
+            </ul>
+
+            <h4>Quy định về chữ ký:</h4>
+            <ul>
+                <li>Không dài quá 5 dòng</li>
+                <li>Không sử dụng cỡ chữ lớn hơn 3</li>
+                <li>Không chứa hình ảnh</li>
+                <li>Không quảng bá dịch vụ/sản phẩm trái pháp luật hoặc thuần phong mỹ tục</li>
+                <li>Thành viên thường không được đặt link trong chữ ký</li>
+                <li>Link trong chữ ký chỉ hiển thị khi bài viết có nội dung trên 100 từ</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Post Container -->
+<div class="post-container">
+    <!-- Post Header -->
+    <div class="post-header">
+        <div class="post-date">@DateTimeUtils.GetDateTimeVNString(DateTime.Now)</div>
+        <div class="post-actions">
+            <a href="#" class="share-btn">
+                <i class="bi bi-share"></i>
+            </a>
+            <span class="post-number">#2</span>
+        </div>
+    </div>
+
+    <!-- Post Content -->
+    <div class="post-content">
+        <!-- User Info -->
+        <div class="user-info">
+            <img src="~/img/jm_denis.jpg" alt="Admin" class="user-avatar">
+            <div class="user-details">
+                <div class="username">
+                    <a href="#">vietnamlike</a>
+                </div>
+                <div class="user-title">Ban Quản Trị</div>
+                @* <div class="user-badge">Staff member</div> *@
+            </div>
+        </div>
+
+        <!-- Post Body -->
+        <div class="post-body">
+            <h4>QUY ĐỊNH THAM GIA GỬI BÀI MUA BÁN</h4>
+            <ul>
+                <li>Tài khoản đăng ký đã được kích hoạt.</li>
+                <li>Tài khoản đăng ký phải tham gia Diễn đàn ít nhất 07 ngày (1 tuần).</li>
+            </ul>
+
+            <h4>QUI ĐỊNH VỀ MUA BÁN - RAO VẶT</h4>
+            <p>Việc mua một món hàng trên mạng, đặc biệt là món hàng đã qua sử dụng, đôi khi có những rủi ro rất lớn. Chỉ nên dùng mạng là một công cụ để liên lạc.</p>
+
+            <ul>
+                <li>Không được dùng nhiều nick để trả lời, tự hỏi hay up bài.</li>
+                <li>Chỉ bán những sản phẩm đúng với nội dung của khu vực mua bán.</li>
+                <li>Không đấu giá trong khu vực RAO VẶT - MUA BÁN.</li>
+                <li>Không được rao bán phần mềm, bản quyền phần mềm, key, code, serial, mã kích hoạt, các loại tài khoản trực tuyến.</li>
+                <li>Không được rao bán các thiết bị nghe lén, quay lén và các sản phẩm vi phạm pháp luật.</li>
+                <li>Không được viết HOA toàn bộ tiêu đề.</li>
+                <li>Font chữ trong bài mua bán không được có kích thước lớn hơn 3.</li>
+                <li>Không được đưa bài lên (up bài, kể cả bài up hộ) trong vòng 4 tiếng tính từ bài up cuối cùng của bất cứ thành viên nào.</li>
+            </ul>
+
+            <h4>Người mua cần chú ý:</h4>
+            <ul>
+                <li>Trước khi giao tiền cần phải: tìm các thông tin trên mạng, hỏi người khác để biết chính xác về món hàng, các phụ kiện kèm theo, đến xem trực tiếp món hàng, thử hết các tính năng, thời gian và điều kiện bảo hành, điều kiện trả lại... và suy nghĩ kỹ trước khi quyết định.</li>
+                <li>Không nên để người bán mang hàng đến chỗ mình xem khi chưa thật rõ về món hàng vì có thể gây phiền toái nếu không mua.</li>
+                <li>Khi muốn mua món hàng, tốt nhất là liên hệ trực tiếp qua điện thoại. Không nên yêu cầu người bán nhắn tin hay gọi lại.</li>
+                <li>Hết sức cẩn thận với những lời chào hàng giá rẻ hơn nhiều so với thị trường.</li>
+            </ul>
+
+            <h4>Người bán cần chú ý:</h4>
+            <ul>
+                <li>Không được dùng các biện pháp tạo up bài ảo, up bài để lãnh thưởng.</li>
+                <li>Chỉ được đăng 1 bài bán hàng trong một chuyên mục.</li>
+                <li>Không đăng một nội dung ở nhiều chuyên mục.</li>
+                <li>Nên cho người mua xem thật kỹ món hàng trước khi nhận tiền.</li>
+                <li>Không nên mang hàng đến chỗ người mua vì họ có thể từ chối sau khi xem máy với nhiều lý do.</li>
+                <li>Cần xây dựng thương hiệu uy tín, bền vững thay vì chỉ nhắm lợi ích trước mắt.</li>
+            </ul>
+        </div>
+    </div>
+</div>

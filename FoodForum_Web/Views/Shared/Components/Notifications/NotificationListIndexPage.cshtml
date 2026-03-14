@@ -1,0 +1,36 @@
+﻿@using FoodForum_Web.Models.Notifications
+@using FoodForum_Web.Utils
+@model NotificationPageModel
+
+<div class="dropdown-title">
+    Bạn có @Model.NewCount thông báo mới
+</div>
+<div class="notif-filter">
+    <a asp-controller="Notification" asp-action="Index" asp-route-filter="0" class="notif-btn @(Model.Filter == 0 ? "active" : "")">Tất cả</a>
+    <a asp-controller="Notification" asp-action="Index" asp-route-filter="1" class="notif-btn @(Model.Filter == 1 ? "active" : "")">Chưa đọc</a>
+</div>
+<div class="notif-scroll scrollbar-outer notification-preview-scroll">
+    <div class="notif-center">
+        @if (Model.List != null && Model.List.Count > 0)
+        {
+            foreach (var notification in Model.List)
+            {
+                <a asp-controller="Notification" asp-action="Read" asp-route-url="@notification.SelectedUrl" asp-route-userNotiId="@notification.UserNotiId" class="notif-message @(notification.IsRead ? "read" : "")">
+                    @Html.Raw(System.Net.WebUtility.HtmlDecode(notification.IconDiv))
+                    <div class="notif-content">
+                        <span class="block">
+                            @notification.Message
+                        </span>
+                        <span class="time">@ViewUtils.GetTimeCompareTillNow(notification.CreatedAt)</span>
+                    </div>
+                </a>
+            }
+        }
+    </div>
+</div>
+@if ((Model.Filter == 0 && Model.TotalCount > Model.PageSize) || (Model.Filter == 1 && Model.TotalNotReadCount > Model.PageSize))
+{
+    <a class="see-all" asp-controller="Notification" asp-action="Index" asp-route-filter="@Model.Filter" asp-route-pageSize="@(Model.PageSize == null ? "15" : Model.PageSize + 5)">
+        Xem thêm <i class="fa fa-angle-right"></i>
+    </a>
+}

@@ -1,0 +1,167 @@
+﻿@using BusinessObject.Models
+@using BusinessObject.Models.Enum
+@using FoodForum_Web.Utils
+@model Discussion
+
+@{
+    var curUser = ViewUtils.GetSessionUser(Context);
+}
+<link rel="stylesheet" href="~/css/discussion-detail.css" asp-append-version="true" />
+<style>
+    .buttons-space {
+        column-gap: 8px;
+        margin-bottom: 1rem;
+    }
+</style>
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Admin/Discussions/Index">Danh sách bài viết</a></li>
+        <li class="breadcrumb-item active">@Model.Title</li>
+    </ol>
+</nav>
+<!-- Thread Title -->
+<h1 class="page-title">@Model.Title</h1>
+
+<!-- Thread Info -->
+<div class="thread-info">
+    <i class="bi bi-person"></i>
+    <a href="#">@Model.User.Fullname</a>
+    <span class="mx-2">•</span>
+    <i class="bi bi-clock"></i>
+    <span>@DateTimeUtils.GetDateVNString(Model.CreatedAt)</span>
+</div>
+
+<div class="form-button-action buttons-space">
+    @if (Model.Status == CensorshipStatus.Pending)
+    {
+        <a href="/Admin/Discussions/ChangeStatus?discussionId=@Model.DiscussionId&status=1" class="btn btn-success">
+            <i class="bi bi-check-lg"></i> Thông qua
+        </a>
+        <a href="/Admin/Discussions/ChangeStatus?discussionId=@Model.DiscussionId&status=0" class="btn btn-danger">
+            <i class="bi bi-x-lg"></i> Từ chối
+        </a>
+    }
+    <a href="/Admin/Comments/Discussion?discussionId=@Model.DiscussionId" class="btn btn-info">
+        <i class="bi bi-chat-left-dots-fill"></i> Duyệt bình luận
+    </a>
+    <a href="/Admin/Discussions/Delete?discussionId=@Model.DiscussionId" class="btn btn-danger">
+        <i class="bi bi-trash3-fill"></i>
+    </a>
+</div>
+
+<!-- Post Container -->
+<div class="post-container">
+    <!-- Post Header -->
+    <div class="post-header">
+        <div class="post-date">@DateTimeUtils.GetDateTimeVNString(Model.CreatedAt)</div>
+        <div class="post-actions">
+            @if (curUser != null && curUser.UserId == Model.UserId)
+            {
+                <a href="/Discussion/Update?discussionId=@Model.DiscussionId" class="share-btn">
+                    Chỉnh sửa
+                </a>
+            }
+            <a href="#" class="share-btn">
+                <i class="bi bi-share"></i>
+            </a>
+            <span class="post-number">#1</span>
+        </div>
+    </div>
+
+    <!-- Post Content -->
+    <div class="post-content">
+        <!-- User Info -->
+        <div class="user-info">
+            @if (Model.User.AvatarUrl != null)
+            {
+                <img src="~/img/@Model.User.AvatarUrl" alt="Admin" class="user-avatar">
+            }
+            else
+            {
+                <img src="~/img/jm_denis.jpg" alt="Admin" class="user-avatar">
+            }
+            <div class="user-details">
+                <div class="username">
+                    <a href="#">@Model.User.Fullname</a>
+                </div>
+                @if (Model.User.Role == Role.Admin)
+                {
+                    <div class="user-title">Ban Quản Trị</div>
+                }
+                else if (Model.User.Role == Role.User)
+                {
+                    <div class="user-title">Thành viên mới</div>
+                }
+                @* <div class="user-badge">Staff member</div> *@
+            </div>
+        </div>
+
+        <!-- Post Body -->
+        <div class="post-body">
+            @Html.Raw(System.Net.WebUtility.HtmlDecode(Model.Content))
+        </div>
+    </div>
+</div>
+
+@if (Model.Comments != null && Model.Comments.Count > 0)
+{
+    int i = 2;
+    foreach (var comment in Model.Comments)
+    {
+        <!-- Post Container -->
+        <div class="post-container">
+            <!-- Post Header -->
+            <div class="post-header">
+                <div class="post-date">@DateTimeUtils.GetDateTimeVNString(comment.CreatedAt)</div>
+                <div class="post-actions">
+                    @if (curUser != null && curUser.UserId == comment.User.UserId)
+                    {
+                        <a href="/Comment/Delete?discussionId=@Model.DiscussionId&commentId=@comment.CommentId" class="share-btn">
+                            Xóa
+                        </a>
+                    }
+                    <a href="#" class="share-btn">
+                        <i class="bi bi-share"></i>
+                    </a>
+                    <span class="post-number">#@i</span>
+                </div>
+            </div>
+
+            <!-- Post Content -->
+            <div class="post-content">
+                <!-- User Info -->
+                <div class="user-info">
+                    @if (comment.User.AvatarUrl != null)
+                    {
+                        <img src="~/img/@comment.User.AvatarUrl" alt="Admin" class="user-avatar">
+                    }
+                    else
+                    {
+                        <img src="~/img/jm_denis.jpg" alt="Admin" class="user-avatar">
+                    }
+                    <div class="user-details">
+                        <div class="username">
+                            <a href="#">@comment.User.Fullname</a>
+                        </div>
+                        @if (comment.User.Role == Role.Admin)
+                        {
+                            <div class="user-title">Ban Quản Trị</div>
+                        }
+                        else if (comment.User.Role == Role.User)
+                        {
+                            <div class="user-title">Thành viên mới</div>
+                        }
+                        @* <div class="user-badge">Staff member</div> *@
+                    </div>
+                </div>
+
+                <!-- Post Body -->
+                <div class="post-body">
+                    @Html.Raw(System.Net.WebUtility.HtmlDecode(comment.Content))
+                </div>
+            </div>
+        </div>
+        i++;
+    }
+}

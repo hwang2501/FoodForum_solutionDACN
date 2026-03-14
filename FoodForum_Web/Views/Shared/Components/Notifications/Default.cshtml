@@ -1,0 +1,53 @@
+﻿@using FoodForum_Web.Utils
+@model FoodForum_Web.Models.Notifications.NotificationPageModel
+
+<li class="nav-item topbar-icon dropdown hidden-caret" id="notifList">
+    <a class="nav-link dropdown-toggle"
+    href="#"
+    id="notifDropdown"
+    role="button"
+    data-bs-toggle="dropdown"
+    aria-haspopup="true"
+    aria-expanded="false">
+        <i class="fa fa-bell"></i>
+        <span class="notification">@Model.NewCount</span>
+    </a>
+    <ul class="dropdown-menu notif-box animated fadeIn"
+        aria-labelledby="notifDropdown">
+        <li>
+            <div class="dropdown-title">
+                Bạn có @Model.NewCount thông báo mới
+            </div>
+        </li>
+        <li>
+            <div class="notif-filter">
+                <button type="button" onclick="notifBtnFilter(0)" class="notif-btn @(Model.Filter == 0 ? "active" : "")">Tất cả</button>
+                <button type="button" onclick="notifBtnFilter(1)" class="notif-btn @(Model.Filter == 1 ? "active" : "")">Chưa đọc</button>
+            </div>
+        </li>
+        <li>
+            <div class="notif-scroll scrollbar-outer">
+                <div class="notif-center">
+                    @if (Model.List != null && Model.List.Count > 0) {
+                        foreach(var notification in Model.List) {
+                            <a asp-controller="Notification" asp-action="Read" asp-route-url="@notification.SelectedUrl" asp-route-userNotiId="@notification.UserNotiId" class="notif-message @(notification.IsRead ? "read" : "")">
+                                @Html.Raw(System.Net.WebUtility.HtmlDecode(notification.IconDiv))
+                                <div class="notif-content">
+                                    <span class="block">
+                                        @notification.Message
+                                    </span>
+                                    <span class="time">@ViewUtils.GetTimeCompareTillNow(notification.CreatedAt)</span>
+                                </div>
+                            </a>
+                        }
+                    }
+                </div>
+            </div>
+        </li>
+        <li>
+            <a class="see-all" asp-controller="Notification" asp-action="Index">
+                Xem toàn bộ (@Model.TotalCount)<i class="fa fa-angle-right"></i>
+            </a>
+        </li>
+    </ul>
+</li>

@@ -1,0 +1,97 @@
+﻿.avatar-circle {
+    width: 150px;
+    height: 150px;
+    background-color: #28a745;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-size: 80px;
+    font-weight: bold;
+}
+
+.small-avatar {
+    width: 50px;
+    height: 50px;
+    background-color: #28a745;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.username {
+    color: #0275d8;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.custom-tabs {
+    background-color: #333;
+}
+
+    .custom-tabs .nav-link {
+        color: white;
+        border: none;
+        border-radius: 0;
+        padding: 10px 20px;
+    }
+
+        .custom-tabs .nav-link.active {
+            background-color: #1f6f47;
+            color: white;
+            border-bottom: 3px solid white;
+            font-weight: bold;
+        }
+
+        .custom-tabs .nav-link:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+.post-title {
+    color: #0275d8;
+    font-weight: bold;
+}
+
+.post-content {
+    font-size: 0.9rem;
+}
+
+.post-meta {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.stats-box {
+    text-align: center;
+    padding: 10px;
+}
+
+.dropdown-toggle::after {
+    display: none;
+}
+
+.tab-pane {
+    padding-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .avatar-circle {
+        width: 100px;
+        height: 100px;
+        font-size: 50px;
+    }
+
+    .username {
+        font-size: 1.2rem;
+    }
+
+    .custom-tabs .nav-link {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}

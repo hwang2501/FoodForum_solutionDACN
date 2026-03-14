@@ -1,0 +1,73 @@
+﻿@using System.Net
+@model FoodForum_Web.Models.Discussions.DiscussionModel
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Home/Index">Trang chủ</a></li>
+        <li class="breadcrumb-item active">Tạo bài viết mới</li>
+    </ol>
+</nav>
+<div class="row">
+    <div class="card fields-card">
+        <div class="card-header">
+            <h1 class="card-title">Tạo bài viết mới</h1>
+        </div>
+        <form method="post" asp-controller="Discussion" asp-action="Create">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="form-group mb-3">
+                            <label for="email2">Tiêu đề</label>
+                            <input type="text" asp-for="Title" class="form-control" placeholder="Nhập tiêu đề">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="email2">Chủ đề</label>
+                            @if (ViewBag.Topic != null) {
+                                <input type="hidden" asp-for="TopicId" value="@ViewBag.Topic.TopicId" />
+                                <input type="hidden" name="redirectPath" value="/Discussion/Index?topicId=@ViewBag.Topic.TopicId" />
+                                <input type="text" class="form-control" value="@ViewBag.Topic.Title" readonly />
+                            } else {
+                                <select class="form-select" asp-items="ViewBag.Topics" asp-for="TopicId">
+                                    <option value="-1" selected>Chọn chủ đề</option>
+                                </select>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-lg-12" style="margin-top: 1rem">
+                        <div class="form-group mb-3">
+                            <textarea id="editor" asp-for="Content"></textarea>
+                        </div>
+                    </div>
+                    <div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action">
+                <button type="submit" class="btn btn-success">Tạo bài viết</button>
+                <a href="/Home/Index" class="btn btn-danger">Trở lại</a>
+            </div>  
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        tinymce.init({
+          selector: '#editor',
+          plugins: [
+            // Core editing features
+            'anchor', 'autolink', 'charmap', 'codesample', 'emoticons', 'image', 'link', 'lists', 'media', 'searchreplace', 'table', 'visualblocks', 'wordcount',
+            // Your account includes a free trial of TinyMCE premium features
+            // Try the most popular premium features until Apr 11, 2025:
+            // 'checklist', 'mediaembed', 'casechange', 'formatpainter', 'pageembed', 'a11ychecker', 'tinymcespellchecker', 'permanentpen', 'powerpaste', 'advtable', 'advcode', 'editimage', 'advtemplate', 'ai', 'mentions', 'tinycomments', 'tableofcontents', 'footnotes', 'mergetags', 'autocorrect', 'typography', 'inlinecss', 'markdown','importword', 'exportword', 'exportpdf'
+          ],
+          toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table mergetags | addcomment showcomments | spellcheckdialog a11ycheck typography | align lineheight | checklist numlist bullist indent outdent | emoticons charmap | removeformat',
+          tinycomments_mode: 'embedded',
+          tinycomments_author: 'Author name',
+          mergetags_list: [
+            { value: 'First.Name', title: 'First Name' },
+            { value: 'Email', title: 'Email' },
+          ],
+          ai_request: (request, respondWith) => respondWith.string(() => Promise.reject('See docs to implement AI Assistant')),
+        });
+    </script>
+}

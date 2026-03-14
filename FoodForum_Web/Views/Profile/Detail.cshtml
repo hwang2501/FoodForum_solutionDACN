@@ -1,0 +1,247 @@
+﻿@using BusinessObject.Models.Enum
+@using FoodForum_Web.Models.Profiles
+@using FoodForum_Web.Utils
+@model ProfileDetailModel
+<link rel="stylesheet" href="~/css/profile-detail.css" asp-append-version="true" />
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Home/Index">Trang chủ</a></li>
+        <li class="breadcrumb-item active">Hồ sơ cá nhân</li>
+    </ol>
+</nav>
+@{
+    var curUser = ViewUtils.GetSessionUser(Context);
+}
+<!-- User Profile Header -->
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3 text-center mb-3 mb-md-0">
+                <div class="avatar-circle mx-auto">
+                    @if (Model.User.AvatarUrl != null)
+                    {
+                        <img src="~/img/@Model.User.AvatarUrl" alt="User" style="width: 100%;height: 100%;border-radius:50%">
+                    }
+                    else
+                    {
+                        <img src="~/img/jm_denis.jpg" alt="User" style="width: 100%;height: 100%;border-radius:50%">
+                    }
+                </div>
+            </div>
+            <div class="col-md-9">
+                <h2 class="username">@Model.User.Fullname</h2>
+                <p class="mb-1">
+                    @if (Model.User.Role == Role.Admin)
+                    {
+                        <text>Ban Quản Trị</text>
+                    }
+                    else if (Model.User.Role == Role.User)
+                    {
+                        <text>Thành viên mới</text>
+                    }
+                </p>
+                <p class="mb-1">Tham gia ngày: @Model.User.CreatedAt.ToString("dd MMMM yyyy")</p>
+                @* <p class="mb-3">Last seen: 16 Tháng năm 2014</p> *@
+
+                <div class="row mt-4">
+                    <div class="col-4 stats-box">
+                        <h6>Bài viết đã tạo</h6>
+                        <h5>@Model.TotalDiscussions</h5>
+                    </div>
+                    <div class="col-4 stats-box">
+                        <h6>Công thức đã tạo</h6>
+                        <h5>@Model.TotalRecipes</h5>
+                    </div>
+                    <div class="col-4 stats-box">
+                        <h6>Số người theo dõi</h6>
+                        <h5>@Model.TotalFollowers</h5>
+                    </div>
+                </div>
+                @if (curUser != null && curUser.UserId == Model.User.UserId)
+                {
+                    <div class="mt-3">
+                        <a asp-controller="Auth" asp-action="Profile" class="btn btn-primary dropdown-toggle">Chỉnh sửa hồ sơ</a>
+                    </div>
+                }
+                @if (curUser != null && curUser.UserId != Model.User.UserId) {
+                    <div class="mt-3">
+                        @if(Model.IsFollowing) {
+                            <form method="post" asp-action="Unfollow" asp-controller="Profile" class="dropdown d-inline-block">
+                                <input type="hidden" name="userId" value="@Model.User.UserId" />
+                                <button type="submit" class="btn btn-outline-danger dropdown-toggle">
+                                    Bỏ theo dõi <i class="fas fa-caret-down ms-1"></i>
+                                </button>
+                            </form>
+                        } else {
+                            <form method="post" asp-action="Follow" asp-controller="Profile" class="dropdown d-inline-block">
+                                <input type="hidden" name="userId" value="@Model.User.UserId" />
+                                <button type="submit" class="btn btn-outline-primary dropdown-toggle">
+                                    Theo dõi <i class="fas fa-caret-down ms-1"></i>
+                                </button>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation Tabs -->
+<ul class="nav nav-tabs custom-tabs mb-0" id="profileTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="wall-tab" data-bs-toggle="tab" data-bs-target="#discussions" type="button" role="tab" aria-controls="discussions" aria-selected="true">Các bài đăng</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="posts-tab" data-bs-toggle="tab" data-bs-target="#recipes" type="button" role="tab" aria-controls="recipes" aria-selected="false">Công thức nấu ăn</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="wall-tab" data-bs-toggle="tab" data-bs-target="#favorRecipes" type="button" role="tab" aria-controls="discussions" aria-selected="true">Món ăn yêu thích</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="about-tab" data-bs-toggle="tab" data-bs-target="#about" type="button" role="tab" aria-controls="about" aria-selected="false">Về tôi</button>
+    </li>
+</ul>
+
+<!-- Tab Content -->
+<div class="tab-content" id="profileTabsContent">
+    <!-- Discussion Tab -->
+    <div class="tab-pane fade show active" id="discussions" role="tabpanel" aria-labelledby="wall-tab">
+        @if(Model.Discussions != null && Model.Discussions.Count > 0) {
+            foreach(var discussion in Model.Discussions) {
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <div class="small-avatar">
+                                    @if (discussion.User.AvatarUrl != null)
+                                    {
+                                        <img src="~/img/@discussion.User.AvatarUrl" alt="User" style="width: 100%;height: 100%;border-radius:50%">
+                                    }
+                                    else
+                                    {
+                                        <img src="~/img/jm_denis.jpg" alt="User" style="width: 100%;height: 100%;border-radius:50%">
+                                    }
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <a href="/Discussion/Detail?discussionId=@discussion.DiscussionId" style="text-decoration:none" class="post-title">@discussion.Title</a>
+                                <p class="post-content">Số bình luận: @discussion.CommentCount</p>
+                                <p class="post-meta">@discussion.User.Fullname · @discussion.CreatedAt.ToString("dd MMMM yyyy") · Diễn đàn: @discussion.Topic.Title</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        @if(Model.Discussions != null && Model.Discussions.Count() > 3) {
+            int seeMoreCount = Model.DiscussionShow;
+            if (Model.DiscussionShow >= 3)
+            {
+                seeMoreCount += 3;
+            }
+            <div class="text-end mb-4">
+                <a href="/Profile/Detail?discussionShow=@seeMoreCount" class="btn btn-success">Xem thêm</a>
+            </div>
+        }
+    </div>
+
+    <!-- Recipes Tab -->
+    <div class="tab-pane fade" id="recipes" role="tabpanel" aria-labelledby="posts-tab">
+        <div class="card mb-3">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Công thức nấu ăn của @Model.User.Fullname</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Tiêu đề</th>
+                                <th>Loại công thức</th>
+                                <th>Ngày đăng</th>
+                                <th>Trả lời</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if(Model.Recipes != null && Model.Recipes.Count > 0) {
+                                foreach(var recipe in Model.Recipes) {
+                                    <tr>
+                                        <td><a href="/Recipe/Detail?recipeId=@recipe.RecipeId" style="text-decoration:none" class="post-title">@recipe.Title</a></td>
+                                        <td>@recipe.RecipeType.Title</td>
+                                        <td>@recipe.CreatedAt.ToString("dd MMMM yyyy")</td>
+                                        <td>@recipe.CommentCount</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorite Recipes Tab -->
+    <div class="tab-pane fade" id="favorRecipes" role="tabpanel" aria-labelledby="posts-tab">
+        <div class="card mb-3">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Công thức nấu ăn yêu thích của @Model.User.Fullname</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Tiêu đề</th>
+                                <th>Loại công thức</th>
+                                <th>Ngày đăng</th>
+                                <th>Trả lời</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Favorites != null && Model.Favorites.Count > 0)
+                            {
+                                foreach (var favorite in Model.Favorites)
+                                {
+                                    <tr>
+                                        <td><a href="/Recipe/Detail?recipeId=@favorite.Recipe.RecipeId" style="text-decoration:none" class="post-title">@favorite.Recipe.Title</a></td>
+                                        <td>@favorite.Recipe.RecipeType.Title</td>
+                                        <td>@favorite.Recipe.CreatedAt.ToString("dd MMMM yyyy")</td>
+                                        <td>@favorite.Recipe.CommentCount</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Tab -->
+    <div class="tab-pane fade" id="about" role="tabpanel" aria-labelledby="about-tab">
+        <div class="card mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Thông tin cá nhân</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Tên tài khoản:</div>
+                    <div class="col-md-9">@Model.User.Username</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Tên đầy đủ:</div>
+                    <div class="col-md-9">@Model.User.Fullname</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Email:</div>
+                    <div class="col-md-9">@Model.User.Email</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Tiểu sử:</div>
+                    <div class="col-md-9">@Model.User.Bio</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

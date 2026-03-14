@@ -1,0 +1,462 @@
+﻿@using BusinessObject.Models.Enum
+@using FoodForum_Web.Models.Recipes
+@using FoodForum_Web.Utils
+@model RecipeDetailModel
+@{
+    var curUser = ViewUtils.GetSessionUser(Context);
+}
+<link rel="stylesheet" href="~/css/recipe-detail.css" asp-append-version="true" />
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Recipe/Index">Công thức nấu ăn</a></li>
+        <li class="breadcrumb-item active">@Model.Recipe.Title</li>
+    </ol>
+</nav>
+<div class="recipe-container">
+    <div class="row recipe-header">
+        <!-- Recipe Image -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="gallery-container">
+                <div class="main-image">
+                    @if(Model.Recipe.VideoUrl != null) {
+                        <div class="video-wrapper">
+                            <div class="video-overlay">
+                                @if (Model.Recipe.ImageUrl != null)
+                                {
+                                    <img src="~/img/@Model.Recipe.ImageUrl" alt="@Model.Recipe.Title">
+                                }
+                                else
+                                {
+                                    <img src="~/img/default-recipe.jpg" alt="@Model.Recipe.Title">
+                                }
+                                <div class="play-button">
+                                    <i class="bi bi-play-fill"></i>
+                                </div>
+                            </div>
+                            <iframe class="youtube-video none-display" src=""
+                            data-src="https://www.youtube.com/embed/@Model.Recipe.VideoUrl?autoplay=1"
+                            title="@Model.Recipe.Title" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                            </iframe>
+                        </div>
+                    } else {
+                        @if (Model.Recipe.ImageUrl != null)
+                        {
+                            <img src="~/img/@Model.Recipe.ImageUrl" alt="@Model.Recipe.Title">
+                        }
+                        else
+                        {
+                            <img src="~/img/default-recipe.jpg" alt="@Model.Recipe.Title">
+                        }
+                    }
+                </div>
+                <div class="thumbnail-container">
+                    @if(Model.Recipe.VideoUrl != null) {
+                        <button class="thumbnail active" data-videoId="@Model.Recipe.VideoUrl"
+                        data-title="@Model.Recipe.Title"
+                        data-image="/img/@Model.Recipe.ImageUrl">
+                            <div class="play-icon-overlay">
+                                <i class="bi bi-play-fill"></i>
+                            </div>
+                            @if (Model.Recipe.ImageUrl != null)
+                            {
+                                <img src="~/img/@Model.Recipe.ImageUrl" alt="@Model.Recipe.Title">
+                            }
+                            else
+                            {
+                                <img src="~/img/default-recipe.jpg" alt="@Model.Recipe.Title">
+                            }
+                        </button>
+                    } else {
+                        <button class="thumbnail active" data-image="/img/@Model.Recipe.ImageUrl">
+                            <img src="~/img/@Model.Recipe.ImageUrl" alt="Xem trước ảnh đại diện">
+                        </button>
+                    }
+                    @if(Model.Recipe.Galleries != null && Model.Recipe.Galleries.Count > 0) {
+                        foreach(var image in Model.Recipe.Galleries) {
+                            if(image.ImageUrl == Model.Recipe.ImageUrl) {
+                                continue;
+                            }
+                            <button class="thumbnail" data-image="/img/@image.ImageUrl">
+                                <img src="~/img/@image.ImageUrl" alt="Ảnh xem trước @image.GalleryRecipeId">
+                            </button>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Recipe Details -->
+        <div class="col-lg-6">
+            <h1 class="recipe-title">@Model.Recipe.Title</h1>
+
+            <p class="recipe-description">
+                @Model.Recipe.Description
+            </p>
+
+            <div class="meta-item" style="margin-bottom:1rem">
+                <i class="bi bi-star-fill meta-icon"></i>
+                <span>@Model.Recipe.AverageRating.ToString("F2") (@Model.Recipe.CommentCount đánh giá)</span>
+            </div>
+
+            <div class="recipe-actions">
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                    <i class="bi bi-pencil"></i> Viết nhận xét
+                </button>
+                @if (curUser != null && curUser.UserId == Model.Recipe.UserId)
+                {
+                    <a href="/Recipe/Update?recipeId=@Model.Recipe.RecipeId" class="btn btn-outline-primary">
+                        <i class="bi bi-pencil-square"></i> Chỉnh sửa công thức
+                    </a>
+                }
+                @if (curUser != null)
+                {
+                    if (Model.IsFavorite)
+                    {
+                        <a href="/Recipe/UnFavorite?recipeId=@Model.Recipe.RecipeId" class="btn btn-outline-danger">
+                            <i class="bi bi-heart"></i> Bỏ yêu thích
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="/Recipe/Favorite?recipeId=@Model.Recipe.RecipeId" class="btn btn-outline-primary">
+                            <i class="bi bi-heart-fill"></i> Thêm vào yêu thích
+                        </a>
+                    }
+                }
+                <a href="/Recipe/Export?recipeId=@Model.Recipe.RecipeId&exportFile=pdf" class="btn btn-outline-danger">
+                    <i class="bi bi-download"></i> Xuất pdf
+                </a>
+            </div>
+
+            <div class="recipe-info-container">
+                <!-- Cooking Time -->
+                <div class="recipe-info-box">
+                    <i class="bi bi-clock info-icon"></i>
+                    <div class="info-value">@Model.Recipe.CookingMinutes Phút</div>
+                    <div class="info-label">Thời gian nấu</div>
+                </div>
+
+                <!-- Difficulty -->
+                <div class="recipe-info-box">
+                    <i class="bi bi-bar-chart info-icon"></i>
+                    <div class="info-value">
+                        @switch (Model.Recipe.Difficulty)
+                        {
+                            case CookingDifficulty.Easy:
+                                <span>Dễ</span>
+                                break;
+                            case CookingDifficulty.Medium:
+                                <span>Vừa</span>
+                                break;
+                            case CookingDifficulty.Hard:
+                                <span>Khó</span>
+                                break;
+                        }
+                    </div>
+                    <div class="info-label">Độ khó</div>
+                </div>
+
+                <!-- Prep Time -->
+                <div class="recipe-info-box">
+                    <i class="bi bi-clock-history info-icon"></i>
+                    <div class="info-value">@Model.Recipe.PreparationMinutes Phút</div>
+                    <div class="info-label">Thời gian chuẩn bị</div>
+                </div>
+
+                <!-- Servings -->
+                <div class="recipe-info-box">
+                    <i class="bi bi-people info-icon"></i>
+                    <div class="info-value">@Model.Recipe.Servings Người</div>
+                    <div class="info-label">Phục vụ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Tabs -->
+    <div class="recipe-tabs">
+        <!-- Ingredients Tab -->
+        <div class="tab-card">
+            <div class="tab-header" id="ingredients-header">
+                <h2 class="tab-title">Thành phần</h2>
+                <i class="bi bi-chevron-down tab-icon open"></i>
+            </div>
+            <div class="tab-content" id="ingredients-content">
+                @Html.Raw(System.Net.WebUtility.HtmlDecode(Model.Recipe.Ingredients))
+            </div>
+        </div>
+
+        <!-- Instructions Tab -->
+        <div class="tab-card">
+            <div class="tab-header" id="instructions-header">
+                <h2 class="tab-title">Hướng dẫn nấu ăn</h2>
+                <i class="bi bi-chevron-down tab-icon open"></i>
+            </div>
+            <div class="tab-content" id="instructions-content">
+                @Html.Raw(System.Net.WebUtility.HtmlDecode(Model.Recipe.Instructions))
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Comments Section -->
+<section class="comments-section">
+    <h3 class="section-title">
+        Đánh giá và nhận xét
+        <span class="count">@Model.Recipe.CommentCount</span>
+    </h3>
+    @if (Model.Recipe.Ratings != null && Model.Recipe.Ratings.Count() > 0)
+    {
+        foreach (var rating in Model.Recipe.Ratings)
+        {
+            <div class="comment-card">
+                <div class="comment-header">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            @if (rating.User.AvatarUrl != null)
+                            {
+                                <a href="/Profile/Detail?userId=@rating.User.UserId" style="text-decoration:none">
+                                    <img src="~/img/@rating.User.AvatarUrl" alt="User" style="width: 40px; height: 40px; border-radius: 50%;">
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="/Profile/Detail?userId=@rating.User.UserId" style="text-decoration:none">
+                                    <img src="~/img/jm_denis.jpg" alt="User" style="width: 40px; height: 40px; border-radius: 50%;">
+                                </a>
+                            }
+                        </div>
+                        <div>
+                            <div class="user-name">@rating.User.Fullname</div>
+                            <div class="comment-date">@DateTimeUtils.GetDateVNString(rating.CreatedAt)</div>
+                        </div>
+                    </div>
+                    <div class="comment-rating">
+                        @if (rating.Score == RatingScore.Perfect)
+                        {
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        }
+                        else if (rating.Score == RatingScore.Excellent)
+                        {
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        }
+                        else if (rating.Score == RatingScore.Good)
+                        {
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                        }
+                        else if (rating.Score == RatingScore.Poor)
+                        {
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                        }
+                        else
+                        {
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                            <i class="bi bi-star"></i>
+                        }
+                    </div>
+                </div>
+
+                @*                 <h4 class="comment-title">Món ăn tuyệt vời cho cả gia đình</h4> *@
+                <p class="comment-text">
+                    @rating.Comment.Content
+                </p>
+
+                @*              <div class="comment-images">
+                    <img src="/placeholder.svg?height=100&width=100" alt="Cháo yến mạch" class="comment-image">
+                    <img src="/placeholder.svg?height=100&width=100" alt="Cháo yến mạch" class="comment-image">
+                </div>
+ *@
+                @*                 <div class="comment-actions">
+                    <button class="action-btn">
+                        <i class="bi bi-hand-thumbs-up"></i>
+                        <span>Hữu ích (8)</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="bi bi-flag"></i>
+                        <span>Báo cáo</span>
+                    </button>
+                </div> *@
+            </div>
+        }
+    }
+
+    @*     <!-- Load More Button -->
+    <div class="load-more">
+        <button class="load-more-btn">
+            Xem thêm đánh giá
+        </button>
+    </div> *@
+</section>
+
+<!-- Back to Top Button -->
+<a href="#" class="back-to-top">
+    <i class="bi bi-arrow-up"></i>
+</a>
+
+<form method="post" asp-controller="Recipe" asp-action="Evaluate">
+    <!-- Review Modal -->
+    <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reviewModalLabel">Hãy cho chúng tôi biết bạn nghĩ gì</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="recipeId" value="@Model.Recipe.RecipeId" />
+                    <div class="rating-container">
+                        <label class="form-label">Đánh giá tổng thể <span class="required">*</span></label>
+                        <div class="rating-stars" id="ratingStars">
+                            <i class="bi bi-star rating-star" data-rating="1"></i>
+                            <i class="bi bi-star rating-star" data-rating="2"></i>
+                            <i class="bi bi-star rating-star" data-rating="3"></i>
+                            <i class="bi bi-star rating-star" data-rating="4"></i>
+                            <i class="bi bi-star rating-star" data-rating="5"></i>
+                        </div>
+                        <input type="hidden" name="rating" id="ratingInput" value="0">
+                    </div>
+                    <!-- Review Content -->
+                    <div class="mb-3">
+                        <label for="reviewContent" class="form-label">Đánh giá của bạn <span class="required">*</span></label>
+                        <textarea class="form-control" id="reviewContent" name="reviewContent" rows="4" required></textarea>
+                    </div>
+
+                    @*              <!-- Image Upload -->
+                        <div class="image-upload">
+                            <label class="form-label">Thêm ảnh</label>
+                            <div class="upload-label">Lên đến 6 ảnh</div>
+                            <div class="upload-container">
+                                <div class="upload-box" id="uploadBox">
+                                    <i class="bi bi-camera upload-icon"></i>
+                                </div>
+                                <input type="file" id="imageUpload" name="images[]" accept="image/*" multiple style="display: none;">
+                            </div>
+                        </div> *@
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary submit-btn" id="submitReview">Gửi đánh giá</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Custom JavaScript for Tab Functionality -->
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabHeaders = document.querySelectorAll('.tab-header');
+
+            tabHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const tabId = this.id.replace('-header', '');
+                    const content = document.getElementById(tabId + '-content');
+                    const icon = this.querySelector('.tab-icon');
+
+                    // Toggle content visibility
+                    if (content.classList.contains('closed')) {
+                        content.classList.remove('closed');
+                        icon.classList.add('open');
+                    } else {
+                        content.classList.add('closed');
+                        icon.classList.remove('open');
+                    }
+                });
+            });
+
+            // Back to top functionality
+            const backToTopButton = document.querySelector('.back-to-top');
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.style.display = 'flex';
+                } else {
+                    backToTopButton.style.display = 'none';
+                }
+            });
+
+            backToTopButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Initially hide back to top button
+            backToTopButton.style.display = 'none';
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            // Star Rating Functionality
+            const ratingStars = document.querySelectorAll('.rating-star');
+            const ratingInput = document.getElementById('ratingInput');
+
+            ratingStars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    ratingInput.value = rating;
+
+                    // Update star appearance
+                    ratingStars.forEach(s => {
+                        const starRating = parseInt(s.getAttribute('data-rating'));
+                        if (starRating <= rating) {
+                            s.classList.add('active');
+                            s.classList.remove('bi-star');
+                            s.classList.add('bi-star-fill');
+                        } else {
+                            s.classList.remove('active');
+                            s.classList.add('bi-star');
+                            s.classList.remove('bi-star-fill');
+                        }
+                    });
+                });
+
+                // Hover effect
+                star.addEventListener('mouseenter', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+
+                    ratingStars.forEach(s => {
+                        const starRating = parseInt(s.getAttribute('data-rating'));
+                        if (starRating <= rating) {
+                            s.classList.add('bi-star-fill');
+                            s.classList.remove('bi-star');
+                        }
+                    });
+                });
+
+                star.addEventListener('mouseleave', function() {
+                    const currentRating = parseInt(ratingInput.value);
+
+                    ratingStars.forEach(s => {
+                        const starRating = parseInt(s.getAttribute('data-rating'));
+                        if (starRating <= currentRating) {
+                            s.classList.add('bi-star-fill');
+                            s.classList.remove('bi-star');
+                        } else {
+                            s.classList.remove('bi-star-fill');
+                            s.classList.add('bi-star');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,86 @@
+﻿.topic-link {
+    text-decoration: none;
+    color: black;
+}
+
+.members-card {
+    max-width: 400px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.members-header {
+    background-color: #343a40;
+    color: white;
+    padding: 10px 15px;
+    font-weight: 500;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+    .member-item:hover {
+        background-color: #f8f9fa;
+        cursor: pointer;
+    }
+
+.member-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+}
+
+.online-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.online {
+    background-color: #28a745;
+}
+
+.offline {
+    background-color: #6c757d;
+}
+
+.away {
+    background-color: #ffc107;
+}
+
+.stats-row {
+    background-color: #f8f9fa;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #6c757d;
+}
+
+.last-seen {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.status-divider {
+    background-color: #f8f9fa;
+    padding: 5px 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #495057;
+    border-bottom: 1px solid #dee2e6;
+}

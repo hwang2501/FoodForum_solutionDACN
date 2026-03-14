@@ -1,0 +1,155 @@
+﻿@using BusinessObject.Models.Enum
+@using FoodForum_Web.Utils
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FoodForum_Web</title>
+    <link rel="icon"
+          href="~/img/knorr-favicon.ico"
+          type="image/x-icon" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/FoodForum_Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/plugins.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/forum.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdn.tiny.cloud/1/z2mjvex4iqd81n41j2dqdrbyt2rgm2vdqq69qfhj4jlem6g6/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="~/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+        WebFont.load({
+          google: { families: ["Public Sans:300,400,500,600,700"] },
+          custom: {
+            families: [
+              "Font Awesome 5 Solid",
+              "Font Awesome 5 Regular",
+              "Font Awesome 5 Brands",
+              "simple-line-icons",
+            ],
+            urls: ["/css/fonts.min.css"],
+          },
+          active: function () {
+            sessionStorage.fonts = true;
+          },
+        });
+    </script>
+</head>
+<body>
+    @{
+        var user = ViewUtils.GetSessionUser(Context);
+    }
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Index">
+                                <i class="bi bi-house-door"></i> Trang chủ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Index">
+                                <i class="bi bi-chat-square-text"></i> Diễn đàn
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Recipe/Index">
+                                <i class="bi bi-book"></i> Công thức ẩm thực
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex ms-auto">
+                        @if(user == null) {
+                            <div class="auth-links me-3">
+                                <a href="/Auth/Login">Đăng nhập</a>
+                                <a href="/Auth/Register">Đăng ký</a>
+                            </div>
+                        } else {
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                @await Component.InvokeAsync("Notifications")
+                                @if(user.Role == Role.Admin) {
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/Admin/Home/Index">
+                                            <i class="bi bi-table"></i> Quản lý
+                                        </a>
+                                    </li>
+                                }
+                                <li class="nav-item dropdown" style="margin-right:2rem">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="bi bi-people"></i> Tài khoản
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="/Profile/Detail?userId=@user.UserId">Thông tin cá nhân</a></li>
+                                        <li><a class="dropdown-item" href="/Auth/Logout">Đăng xuất</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container mt-3">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/plugin/sweetalert/sweetalert.min.js"></script>
+    <script src="~/js/microsoft-signalr/signalr.min.js" asp-append-version="true"></script>
+    <script src="~/js/notification.js" asp-append-version="true"></script>
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <script>
+        // Add Bootstrap Icons for the forum icons
+        document.addEventListener('DOMContentLoaded', function() {
+            const forumIcons = document.querySelectorAll('.forum-icon');
+            forumIcons.forEach(icon => {
+                icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chat-dots" viewBox="0 0 16 16"><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/><path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9.06 9.06 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.437 10.437 0 0 1-.524 2.318l-.003.011a10.722 10.722 0 0 1-.244.637c-.079.186.074.394.273.362a21.673 21.673 0 0 0 .693-.125zm.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6c0 3.193-3.004 6-7 6a8.06 8.06 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a10.97 10.97 0 0 0 .398-2z"/></svg>';
+            });
+        });
+    </script>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <script>
+            let message = @Html.Raw(Json.Serialize(TempData["ErrorMessage"]));
+            window.onload = function() {
+                swal("Lỗi!", message, {
+                icon: "error",
+                buttons: {
+                  confirm: {
+                    className: "btn btn-danger",
+                  },
+                },
+              });
+            }
+        </script>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <script>
+            let message = @Html.Raw(Json.Serialize(TempData["SuccessMessage"]));
+            window.onload = function() {
+                swal("Thành công.", message, {
+                icon: "success",
+                buttons: {
+                  confirm: {
+                    className: "btn btn-success",
+                  },
+                },
+              });
+            }
+        </script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,270 @@
+﻿@using BusinessObject.Models
+@using BusinessObject.Models.Enum
+@using FoodForum_Web.Models.Home
+@using FoodForum_Web.Utils
+@model IndexPageModel
+<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+@{
+    var curUser = ViewUtils.GetSessionUser(Context);
+}
+<!-- Forum Title -->
+<div class="d-flex align-items-center">
+    <h1 class="mb-4">Diễn đàn thông tin du lịch Việt Nam Like</h1>
+    <a asp-controller="Discussion" asp-action="Create" class="btn btn-primary btn-round ms-auto">
+        <i class="fa fa-plus"></i>
+        Tạo bài viết
+    </a>
+</div>
+<div class="row">
+    <div class="col-lg-9 card card-topics">
+        <div>
+            <h2 class="section-header">Chủ đề</h2>
+        </div>
+        <div class="bg-white">
+            @if (Model.Topics != null && Model.Topics.Count() > 0)
+            {
+                foreach (var item in Model.Topics)
+                {
+                    <div class="row forum-row mx-0 py-3">
+                        <div class="col-md-6 d-flex align-items-center">
+                            <div class="forum-icon me-3">
+                                <i class="bi bi-chat"></i>
+                            </div>
+                            <div>
+                                <a href="/Discussion/Index?topicId=@item.TopicId" class="mb-0 topic-link">@item.Title</a>
+                            </div>
+                        </div>
+                        @*              <div class="col-md-1 thread-count d-flex align-items-center justify-content-center">
+                    <div>
+                        <div>Threads</div>
+                        <div>1</div>
+                    </div>
+                </div> *@
+                        <div class="col-md-1 post-count d-flex align-items-center justify-content-center">
+                            <div>
+                                <div>Bài viết</div>
+                                <div>@item.TotalDiscussions</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center">
+                            @if (item.Discussions != null && item.Discussions.Count() > 0)
+                            {
+                                var lastPost = item.Discussions.OrderByDescending(d => d.UpdatedAt).ThenByDescending(d => d.CreatedAt).FirstOrDefault();
+                                if (lastPost != null && lastPost.User != null)
+                                {
+                                    <div class="avatar avatar-b me-2">
+                                        @if (lastPost.User.AvatarUrl != null)
+                                        {
+                                            <a href="/Profile/Detail?userId=@lastPost.User.UserId" style="text-decoration:none">
+                                                <img src="~/img/@lastPost.User.AvatarUrl" alt="User" style="width: 40px; height: 40px; border-radius: 50%;">
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="/Profile/Detail?userId=@lastPost.User.UserId" style="text-decoration:none">
+                                                <img src="~/img/canhbao.jpg" alt="User" style="width: 40px; height: 40px; border-radius: 50%;">
+                                            </a>
+                                        }
+                                    </div>
+                                    <div class="last-post">
+                                        <a href="/Discussion/Detail?discussionId=@lastPost.DiscussionId" style="text-decoration:none" class="last-post-title">@lastPost.Title</a>
+                                        <div class="last-post-date">
+                                            @DateTimeUtils.GetDateVNString(lastPost.UpdatedAt) ·
+                                            <span class="last-post-user">
+                                                @lastPost.User.Fullname
+                                            </span>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="last-post">
+                                    <div>Không có</div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <!-- Forum Rules Section -->
+        <h2 class="section-header">Nội Quy Diễn Đàn</h2>
+        <div class="bg-white">
+            <!-- Row 1 -->
+            <div class="row forum-row mx-0 py-3">
+                <div class="col-md-6 d-flex align-items-center">
+                    <div class="forum-icon me-3">
+                        <i class="bi bi-chat"></i>
+                    </div>
+                    <div>
+                        <a href="/Home/Rules" class="mb-0 topic-link">Nội quy diễn đàn</a>
+                    </div>
+                </div>
+                @*         <div class="col-md-1 thread-count d-flex align-items-center justify-content-center">
+            <div>
+                <div>Threads</div>
+                <div>1</div>
+            </div>
+        </div> *@
+                <div class="col-md-1 post-count d-flex align-items-center justify-content-center">
+                    <div>
+                        <div>Bài viết</div>
+                        <div>1</div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                    <div class="avatar avatar-b me-2"><img src="~/img/noiquy.png" alt="User" style="width: 40px; height: 40px; border-radius: 50%;"></div>
+                    <div class="last-post">
+                        <div class="last-post-title">Nội quy diễn đàn Vietnam like</div>
+                        <div class="last-post-date">16 Tháng năm 2014 · <span class="last-post-user">vietnamlike</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="row forum-row mx-0 py-3">
+                <div class="col-md-6 d-flex align-items-center">
+                    <div class="forum-icon me-3">
+                        <i class="bi bi-chat"></i>
+                    </div>
+                    <div>
+                        <a href="#" class="mb-0 topic-link">Thắc mắc - Góp ý</a>
+                    </div>
+                </div>
+                @*        <div class="col-md-1 thread-count d-flex align-items-center justify-content-center">
+            <div>
+                <div>Threads</div>
+                <div>0</div>
+            </div>
+        </div> *@
+                <div class="col-md-1 post-count d-flex align-items-center justify-content-center">
+                    <div>
+                        <div>Bài viết</div>
+                        <div>0</div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                    <div class="last-post">
+                        <div>Không có</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="row forum-row mx-0 py-3">
+                <div class="col-md-6 d-flex align-items-center">
+                    <div class="forum-icon me-3">
+                        <i class="bi bi-chat"></i>
+                    </div>
+                    <div>
+                        <a href="/Home/Warnings" class="mb-0 topic-link">Cảnh báo - Vi phạm</a>
+                    </div>
+                </div>
+                @*         <div class="col-md-1 thread-count d-flex align-items-center justify-content-center">
+            <div>
+                <div>Threads</div>
+                <div>1</div>
+            </div>
+        </div> *@
+                <div class="col-md-1 post-count d-flex align-items-center justify-content-center">
+                    <div>
+                        <div>Bài viết</div>
+                        <div>1</div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                    <div class="avatar me-2"><img src="~/img/canhbao.jpg" alt="User" style="width: 40px; height: 40px; border-radius: 50%;"></div>
+                    <div class="last-post">
+                        <div class="last-post-title">TOPIC cảnh báo và lọc danh sách t...</div>
+                        <div class="last-post-date">24 Tháng hai 2014 · <span class="last-post-user">vietnamlike</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3">
+        <div class="members-card mb-4">
+            <div class="members-header d-flex justify-content-between align-items-center">
+                <span>Danh sách thành viên</span>
+                <span class="badge bg-light text-dark">@Model.TotalUsers</span>
+            </div>
+
+            <div class="member-list" id="memberList">
+                @if(curUser != null) {
+                    <div class="status-divider">Đang theo dõi</div>
+
+                    @if(Model.FollowingUsers != null && Model.FollowingUsers.Count() > 0) {
+                        foreach(var user in Model.FollowingUsers) {
+                            <a href="/Profile/Detail?userId=@user.UserId" style="text-decoration:none" class="member-item">
+                                @if (user.AvatarUrl != null)
+                                {
+                                    <img src="~/img/@user.AvatarUrl" alt="John Smith" class="member-avatar">
+                                }
+                                else
+                                {
+                                    <img src="~/img/jm_denis.jpg" alt="John Smith" class="member-avatar">
+                                }
+                                <div class="d-flex flex-column">
+                                    <div>
+                                        @* <span class="online-indicator"></span> *@
+                                        <span class="member-name">@user.Fullname</span>
+                                    </div>
+                                    <small class="text-muted">
+                                        @if (user.Role == Role.Admin)
+                                        {
+                                            <text>Ban Quản Trị</text>
+                                        }
+                                        else if (user.Role == Role.User)
+                                        {
+                                            <text>Thành viên mới</text>
+                                        }
+                                    </small>
+                                </div>
+                            </a>
+                        }
+                    }
+                }
+                <div class="status-divider">Thành viên</div>
+
+                @if(Model.Users != null && Model.Users.Count() > 0) {
+                    foreach(var user in Model.Users) {
+                        <a href="/Profile/Detail?userId=@user.UserId" style="text-decoration:none" class="member-item">
+                            @if (user.AvatarUrl != null)
+                            {
+                                <img src="~/img/@user.AvatarUrl" alt="John Smith" class="member-avatar">
+                            }
+                            else
+                            {
+                                <img src="~/img/jm_denis.jpg" alt="John Smith" class="member-avatar">
+                            }
+                            <div class="d-flex flex-column">
+                                <div>
+                                    @* <span class="online-indicator"></span> *@
+                                    <span class="member-name">@user.Fullname</span>
+                                </div>
+                                <small class="text-muted">
+                                    @if (user.Role == Role.Admin)
+                                    {
+                                        <text>Ban Quản Trị</text>
+                                    }
+                                    else if (user.Role == Role.User)
+                                    {
+                                        <text>Thành viên mới</text>
+                                    }
+                                </small>
+                            </div>
+                        </a>
+                    }
+                }
+            </div>
+
+            <div class="stats-row">
+                Thành viên: <span id="totalCount">@Model.TotalUsers</span> 
+                @if(curUser != null && Model.FollowingUsers != null && Model.FollowingUsers.Count() > 0) {
+                    <span>(Đang theo dõi: <span id="memberCount">@Model.FollowingUsers.Count()</span>, Chưa theo dõi: <span id="guestCount">@Model.Users.Count()</span>)</span>
+                }
+            </div>
+        </div>
+    </div>
+</div>
